@@ -74,12 +74,30 @@ Offer:
 - Start a new session using another detected and supported coding-agent CLI.
 - Do not start implementation yet.
 
+Do not create an implementation branch during planning. Create it only after the user explicitly chooses to start implementation.
+
+### Prepare the implementation branch
+
+Before launching the implementation CLI, create a dedicated feature branch from the development branch:
+
+1. Check the working tree and index. If there are uncommitted or untracked changes, stop and ask the user how to proceed. Never stash, discard, reset, clean, or silently include unrelated work.
+2. Fetch the intended remote and inspect local and remote-tracking branches.
+3. Prefer `dev-branch` as the base branch. If it does not exist, check `develop-branch`, `dev`, and `develop`. If exactly one candidate exists, use it. If multiple candidates exist, ask the user which development branch to base the feature on.
+4. If none of those branches exists, ask the user to name the target development branch. Include an "I don't know" option in the structured question UI when available. Do not guess a branch name or use `main`/`master` as a substitute without explicit user direction.
+5. Verify the selected base branch exists on the intended remote or locally and identify the correct remote. If it exists only remotely, use its remote-tracking ref as the branch point. Do not assume a remote name.
+6. Derive a concise feature-branch name from the plan slug, for example `feature/<feature-slug>`. Check local and remote names for collisions. If the name is already in use, ask the user for another name or propose a distinct suffix; do not overwrite or reuse an existing branch.
+7. Create and check out the new feature branch directly from the latest fetched development branch tip. Do not create it from the current branch if that branch is not the selected development branch.
+8. Verify that the new branch points to the selected development branch's fetched tip and that the working tree remains clean.
+9. If branch creation or verification fails, stop. Do not launch the implementation agent on an unintended branch.
+
+### Launch the implementation CLI
+
 If the user chooses a CLI:
 
 1. Check that the selected CLI is installed and inspect its help or documented invocation syntax. Do not guess command-line flags.
-2. Start a separate CLI process/session in the repository root and pass it the absolute path to the saved plan.
+2. After the implementation branch is created and verified, start a separate CLI process/session in the repository root and pass it the absolute path to the saved plan.
 3. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
-4. Tell the implementation agent to treat the saved plan as the specification, inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the current codebase.
+4. Tell the implementation agent to implement on the newly created feature branch, treat the saved plan as the specification, inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the current codebase.
 5. Do not implement the feature in the planning session as a substitute for the separate agent.
 6. If the selected CLI cannot be launched from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.
 
