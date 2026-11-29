@@ -154,9 +154,19 @@ After the release type is known:
 3. Identify the latest relevant tag and GitHub release.
 4. Determine the next version using the project's documented versioning strategy.
 5. Check whether the proposed version or tag already exists locally or remotely.
-6. Review changes since the previous release.
-7. Prepare release notes and update the changelog if required.
-8. Update version files and other references required by the release guide.
+6. Review changes since the previous release. Inspect commits, merged pull requests, and relevant issue references where available. Use the previous release tag as the comparison point.
+7. Prepare user-facing release notes as clear bullet points, grouped into relevant categories. Include only changes supported by the repository history, pull requests, or project documentation. Use categories that fit the actual changes, such as:
+   - **New features** — new capabilities or user-visible functionality.
+   - **Improvements** — enhancements to existing behavior, performance, usability, or compatibility.
+   - **Bug fixes** — defects corrected in this release.
+   - **Breaking changes** — changes that require users or integrators to update their configuration, code, or workflow.
+   - **Deprecations and removals** — features, APIs, options, or behaviors deprecated or removed.
+   - **Security** — security fixes or relevant hardening, without exposing vulnerability details that should remain private.
+   - **Maintenance** — dependency updates, build/CI changes, internal refactoring, and other relevant maintenance.
+8. Keep the notes concise and useful to the people consuming the release. Prefer describing the user-visible impact over listing raw commit messages. Combine related changes, remove duplicates, and link to relevant pull requests or issues when their URLs are available.
+9. Do not invent changes or infer user-facing benefits from commit titles alone. If a change's impact is unclear, inspect the diff or pull request; omit it or label it as internal maintenance if its purpose is established.
+10. Include an **Upgrade notes** or **Migration notes** section when breaking changes, deprecations, configuration changes, or required manual steps affect users. If there are none, omit the section.
+11. Update version files and other references required by the release guide.
 
 Before proceeding, ensure:
 
@@ -192,7 +202,7 @@ Before an irreversible publishing action, show the user a concise summary contai
 - Proposed version.
 - Target branch.
 - Git tag.
-- Release notes summary.
+- Release notes summary, including the planned bullet-point categories (features, improvements, fixes, breaking changes, removals/deprecations, security, and maintenance as applicable).
 - Workflow that will run.
 - Whether the GitHub release will be marked as a pre-release.
 
@@ -224,6 +234,8 @@ Provide a concise report containing:
 - GitHub release URL, if available.
 - GitHub Actions workflow status.
 - Release artifacts, if available.
+- A concise, categorized bullet-point summary of what changed in the release (new features, improvements, bug fixes, breaking changes, deprecations/removals, security, and maintenance as applicable).
+- Any upgrade or migration notes users need to know.
 - Any outstanding issues or manual steps.
 
 If the release failed, identify the failing step and what remains to be done. Never claim that a release was published unless the GitHub release was verified.
