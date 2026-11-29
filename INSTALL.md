@@ -38,42 +38,46 @@ Never rename the skill directories. Most agents use the directory name as the sk
 - An agent with Agent Skills support. If the agent does not support skills, see [Agents without skill discovery](#agents-without-skill-discovery).
 - The companion skills listed in [Companion skills](#companion-skills). `full-dev` refuses to run without `unslop`.
 
-Clone the repository once:
+For manual installation, clone the repository once:
 
 ```bash
-git clone <repo-url> ~/src/vdb-stack
+git clone https://github.com/TibeDev/vdb-stack.git ~/src/vdb-stack
 ```
-
-Use the clone path in the commands below. Replace `<repo-url>` with this repository's URL.
 
 ## Install with the skills CLI
 
-The [skills CLI](https://github.com/vercel-labs/skills) installs a skill directory into the correct path for each agent and detects which agents are present.
+The [skills CLI](https://github.com/vercel-labs/skills) installs a skill directory into the correct path for each agent and detects which agents are present. It can read this repository directly from GitHub, so no clone is required.
 
-Run it from a local clone, so it works before this repository is published:
+List the available skills:
 
 ```bash
-npx skills add ~/src/vdb-stack --list
+npx skills add TibeDev/vdb-stack --list
 ```
 
 Install all four skills into selected agents, project scope:
 
 ```bash
-npx skills add ~/src/vdb-stack --skill '*' \
+npx skills add TibeDev/vdb-stack --skill '*' \
   -a opencode -a claude-code -a codex -a cursor -a gemini-cli
 ```
 
 Install for the current user in all projects:
 
 ```bash
-npx skills add ~/src/vdb-stack --skill '*' \
+npx skills add TibeDev/vdb-stack --skill '*' \
   -a opencode -a claude-code -a codex -a cursor -a gemini-cli -g
 ```
 
 Install into every supported agent:
 
 ```bash
-npx skills add ~/src/vdb-stack --skill '*' -a '*' -g -y
+npx skills add TibeDev/vdb-stack --skill '*' -a '*' -g -y
+```
+
+To install from a local clone instead, for example while testing unpublished changes, pass its path:
+
+```bash
+npx skills add ~/src/vdb-stack --skill '*' -a opencode -a claude-code -a codex
 ```
 
 Useful flags:
@@ -86,20 +90,14 @@ Useful flags:
 | `--copy` | Copy files instead of symlinking. |
 | `-y`, `--yes` | Skip confirmation prompts. |
 
-By default the CLI symlinks each agent directory to a canonical copy under the project or home directory. Symlinks keep one source of truth; a `git pull` in the clone updates every agent. Use `--copy` when the agent, a container, or a Windows setup cannot follow symlinks.
+By default the CLI symlinks each agent directory to a canonical copy under the project or home directory. Symlinks keep one source of truth; re-run the install command to update a GitHub install, or run `git pull` when installing from a local clone. Use `--copy` when the agent, a container, or a Windows setup cannot follow symlinks.
 
 The CLI is interactive when `-a` is omitted. Non-interactive installs should always pass both `--skill` and `--agent`.
 
 To install a single skill:
 
 ```bash
-npx skills add ~/src/vdb-stack --skill full-dev -a claude-code
-```
-
-After the repository is published, the GitHub shorthand works too:
-
-```bash
-npx skills add OWNER/vdb-stack --skill '*' -a opencode -a claude-code
+npx skills add TibeDev/vdb-stack --skill full-dev -a claude-code
 ```
 
 ## Install manually

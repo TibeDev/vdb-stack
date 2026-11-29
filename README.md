@@ -13,22 +13,26 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 
 ## Install
 
-From a local clone, install every skill into the agents you use:
+Install every skill directly from GitHub into the agents you use:
 
 ```bash
-git clone <repo-url> ~/src/vdb-stack
-
 # Project scope (commit .agents/skills, .claude/skills, etc. with the project)
-npx skills add ~/src/vdb-stack --skill '*' -a opencode -a claude-code -a codex
+npx skills add TibeDev/vdb-stack --skill '*' -a opencode -a claude-code -a codex
 
 # Global scope (all projects)
-npx skills add ~/src/vdb-stack --skill '*' -a opencode -a claude-code -a codex -g
+npx skills add TibeDev/vdb-stack --skill '*' -a opencode -a claude-code -a codex -g
 ```
 
 Install for every supported agent at once:
 
 ```bash
-npx skills add ~/src/vdb-stack --skill '*' -a '*' -g -y
+npx skills add TibeDev/vdb-stack --skill '*' -a '*' -g -y
+```
+
+For manual installation, clone first:
+
+```bash
+git clone https://github.com/TibeDev/vdb-stack.git ~/src/vdb-stack
 ```
 
 The CLI symlinks skills by default and detects installed agents when `-a` is omitted. See [INSTALL.md](INSTALL.md) for manual installation, per-agent paths, companion skills, and verification.
