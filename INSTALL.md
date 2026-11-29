@@ -1,6 +1,6 @@
 # Installing vdb-stack
 
-This guide installs the four skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
+This guide installs the five skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
 
 - [How agent skills are installed](#how-agent-skills-are-installed)
 - [Requirements](#requirements)
@@ -54,7 +54,7 @@ List the available skills:
 npx skills add TibeDev/vdb-stack --list
 ```
 
-Install all four skills into selected agents, project scope:
+Install all five skills into selected agents, project scope:
 
 ```bash
 npx skills add TibeDev/vdb-stack --skill '*' \
@@ -148,6 +148,7 @@ ln -s ~/src/vdb-stack/skills/full-dev ~/.claude/skills/full-dev
 ln -s ~/src/vdb-stack/skills/build-and-stop ~/.claude/skills/build-and-stop
 ln -s ~/src/vdb-stack/skills/plan ~/.claude/skills/plan
 ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
+ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
 ```
 
 Copy every skill directory, not only `SKILL.md`. Future support files must travel with the skill.
@@ -386,9 +387,9 @@ Then check that the agent sees the skill:
 - **OpenCode** — start a session and ask it to list available skills, or mention `@full-dev`.
 - **Claude Code** — type `/full-dev`; the skill should load. If it does not, check the folder name and frontmatter.
 - **Codex** — run `/skills` where supported, or ask the agent to list its skills.
-- **Cursor** — open Customize > Skills and confirm the four skills are listed.
+- **Cursor** — open Customize > Skills and confirm the five skills are listed.
 - **GitHub Copilot CLI** — run `/skills reload`, then list the skills. In VS Code chat, type `/`.
-- **Other agents** — ask "Which skills are available?" and confirm `full-dev`, `build-and-stop`, `plan`, and `finish-branch` appear.
+- **Other agents** — ask "Which skills are available?" and confirm `full-dev`, `build-and-stop`, `plan`, `finish-branch`, and `github-release` appear.
 
 The most common failure is installing only `SKILL.md` without the skill directory, or letting the directory name differ from the frontmatter `name`. Both break discovery or invocation.
 
