@@ -95,12 +95,20 @@ Before launching the implementation CLI, create a dedicated feature branch from 
 If the user chooses a CLI:
 
 1. Check that the selected CLI is installed and inspect its help or documented invocation syntax. Do not guess command-line flags.
-2. After the implementation branch is created and verified, start a separate CLI process/session in the repository root and pass it the absolute path to the saved plan.
-3. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
-4. Tell the implementation agent to implement on the newly created feature branch, treat the saved plan as the specification, inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the current codebase.
-5. Do not implement the feature in the planning session as a substitute for the separate agent.
-6. If the selected CLI cannot be launched from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.
+2. After the implementation branch is created and verified, open a new interactive terminal window in the repository root. The user must be able to watch and interact with the implementation session while it runs.
+3. Do not use a non-interactive `run`, `exec`, or detached headless mode for implementation. The user cannot attach to that session while it owns the work, so it hides the agent. Use the CLI's normal interactive TUI or interactive session mode.
+4. OpenCode example: launch `opencode --prompt "<implementation prompt>"` from the repository root. Do not pass `--auto`; the user should see and approve permission requests.
+5. Detect a terminal to open. Prefer `$TERMINAL`, then `xdg-terminal-exec`, then an installed emulator such as `foot`, `ghostty`, `kitty`, `alacritty`, `wezterm`, `konsole`, `gnome-terminal`, or `xterm`.
+6. Start the terminal with its working-directory option when one exists. Otherwise start a shell in the repository root and run the agent command there. Give the window a clear title such as `Implement <plan-slug>`.
+7. Detach only the terminal window, for example with `setsid -f`, so the planning shell does not block. Keep the agent itself attached to that terminal.
+8. Do not assume a window-manager dispatch command accepts a plain command string. If the dispatch fails, launch the terminal emulator directly.
+9. Verify that the terminal and agent processes are running. If the window does not open or the agent exits immediately, report the exact error and the command the user can run. Do not claim a session was started unless it was actually launched and is visible.
+10. If no graphical terminal is available, stop and provide the exact interactive command for the user to run in the repository root.
+11. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
+12. Tell the implementation agent to implement on the newly created feature branch, treat the saved plan as the specification, inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the current codebase.
+13. Do not implement the feature in the planning session as a substitute for the separate agent.
+14. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.
 
 ## Output
 
-Give the saved plan path and a concise summary of the key decisions. Then present the separate-session launch choice through the structured UI. Do not repeat the entire plan in the response unless the user asks for it.
+Give the saved plan path and a concise summary of the key decisions. Then present the separate-session launch choice through the structured UI. Do not repeat the entire plan in the response unless the user asks for it. After launch, name the visible terminal window and session so the user can follow it.
