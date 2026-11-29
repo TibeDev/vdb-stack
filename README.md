@@ -1,2 +1,56 @@
 # vdb-stack
- 
+
+Agent skills for disciplined AI-assisted software development. The skills use the open [Agent Skills](https://agentskills.io) format (`SKILL.md` with YAML frontmatter), so they work with OpenCode, Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, Roo Code, Amp, and many other agents.
+
+## Skills
+
+| Skill | Use it when |
+| --- | --- |
+| [`full-dev`](skills/full-dev/SKILL.md) | Any feature, fix, refactor, debugging, configuration, or implementation task. Parent skill that activates the rest of the workflow. |
+| [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing development work. Build to completion, review once, fix findings, stop. |
+| [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`, optionally handed to a separate agent session. |
+| [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. |
+
+## Install
+
+From a local clone, install every skill into the agents you use:
+
+```bash
+git clone <repo-url> ~/src/vdb-stack
+
+# Project scope (commit .agents/skills, .claude/skills, etc. with the project)
+npx skills add ~/src/vdb-stack --skill '*' -a opencode -a claude-code -a codex
+
+# Global scope (all projects)
+npx skills add ~/src/vdb-stack --skill '*' -a opencode -a claude-code -a codex -g
+```
+
+Install for every supported agent at once:
+
+```bash
+npx skills add ~/src/vdb-stack --skill '*' -a '*' -g -y
+```
+
+The CLI symlinks skills by default and detects installed agents when `-a` is omitted. See [INSTALL.md](INSTALL.md) for manual installation, per-agent paths, companion skills, and verification.
+
+## Requirements
+
+The skills are plain Markdown. Some workflows call companion skills:
+
+- `full-dev` requires `/unslop`, `/ultracave` (caveman), and `ponytail`.
+- `build-and-stop` and `plan` require `/unslop` for their final prose pass.
+- `finish-branch` requires `/caveman-commit`.
+
+Install those separately before using the dependent workflow. `full-dev` treats a missing `unslop` as a hard stop.
+
+## Layout
+
+```
+skills/
+├── build-and-stop/SKILL.md
+├── finish-branch/SKILL.md
+├── full-dev/SKILL.md
+└── plan/SKILL.md
+```
+
+Each directory is one skill. Supporting scripts, references, and assets belong beside its `SKILL.md`.
