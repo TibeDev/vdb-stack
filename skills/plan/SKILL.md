@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Turn an idea for a feature or project into a researched, technically grounded implementation plan, save it under the project root plans directory, and optionally launch a separate coding agent to implement it.
+description: Turn an idea for a feature or project into a researched, technically grounded implementation plan, save it under the project root plans directory, and optionally hand it to a subagent or a separate coding agent to implement.
 ---
 
 # Plan a feature or project
@@ -65,11 +65,12 @@ Do not implement the feature while writing the plan.
 5. Before presenting the plan or its summary, explicitly invoke `/unslop` and apply it to the plan's explanatory prose. Preserve technical precision, code identifiers, commands, and citations. Do not rewrite technical details in a way that changes their meaning.
 6. `full-dev` owns checking and globally installing the pstack `unslop` dependency. Do not duplicate its installation procedure here.
 
-## 5. Offer implementation in a separate CLI session
+## 5. Offer implementation with a subagent or a separate CLI session
 
-After the plan is saved, ask whether the user wants a separate agent session to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
+After the plan is saved, ask whether the user wants another agent to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
 
 Offer:
+- Start a subagent in this session to implement it, when the harness supports subagents. Recommend this first.
 - Start a new session using OpenCode, if its CLI is installed.
 - Start a new session using another detected and supported coding-agent CLI.
 - Do not start implementation yet.
@@ -78,7 +79,7 @@ Do not create an implementation branch during planning. Create it only after the
 
 ### Prepare the implementation branch
 
-Before launching the implementation CLI, create a dedicated feature branch from the development branch:
+Before starting the implementation agent, create a dedicated feature branch from the development branch:
 
 1. Check the working tree and index. If there are uncommitted or untracked changes, stop and ask the user how to proceed. Never stash, discard, reset, clean, or silently include unrelated work.
 2. Fetch the intended remote and inspect local and remote-tracking branches.
@@ -90,9 +91,28 @@ Before launching the implementation CLI, create a dedicated feature branch from 
 8. Verify that the new branch points to the selected development branch's fetched tip and that the working tree remains clean.
 9. If branch creation or verification fails, stop. Do not launch the implementation agent on an unintended branch.
 
+### Start a subagent
+
+If the user chooses a subagent:
+
+1. Confirm the harness exposes a subagent tool. If it does not, say so and offer the CLI option instead. Do not pretend a subagent started.
+2. Use the implementation branch created and verified above.
+3. Spawn exactly one subagent in the repository root. Prefer a coding or implementation agent type when one exists; otherwise use the general agent. The subagent starts with fresh context, so the prompt must be self-contained.
+4. The subagent prompt must include:
+   - The repository root and the implementation branch.
+   - The saved plan path, treated as the specification.
+   - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
+   - An instruction to inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the codebase.
+   - An instruction to work only on the created branch, not to switch, merge, or push unless asked.
+   - An instruction to verify with the project build, typecheck, or test command and report the commands and results.
+   - A request to report what landed, any deviation from the plan, the verification results, and what remains.
+5. Do not implement the feature in the planning session as a substitute for the subagent.
+6. If the harness runs subagents in the background, report the subagent label and session, then continue only with non-overlapping work or end the turn. Do not poll or wait for completion.
+7. If the subagent fails to start, report the exact error and offer the CLI option.
+
 ### Launch the implementation CLI
 
-If the user chooses a CLI:
+If the user chooses a CLI instead:
 
 1. Check that the selected CLI is installed and inspect its help or documented invocation syntax. Do not guess command-line flags.
 2. After the implementation branch is created and verified, open a new interactive terminal window in the repository root. The user must be able to watch and interact with the implementation session while it runs.
@@ -111,4 +131,4 @@ If the user chooses a CLI:
 
 ## Output
 
-Give the saved plan path and a concise summary of the key decisions. Then present the separate-session launch choice through the structured UI. Do not repeat the entire plan in the response unless the user asks for it. After launch, name the visible terminal window and session so the user can follow it.
+Give the saved plan path and a concise summary of the key decisions. Then present the implementation choice through the structured UI. Do not repeat the entire plan in the response unless the user asks for it. After starting a subagent, name its label and session. After launching a CLI, name the visible terminal window and session so the user can follow it.

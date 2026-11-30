@@ -10,7 +10,7 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing development work. Build to completion, verify, review once, fix findings, stop. |
 | [`bug-triage`](skills/bug-triage/SKILL.md) | A bug report, a regression, or a fix that still fails. Reproduce, find the root cause, fix once, verify. |
 | [`ship`](skills/ship/SKILL.md) | Completed work that needs a commit, push, merge, or release. Orchestrates the commit and release skills. |
-| [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`, optionally handed to a separate agent session. |
+| [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`, then optionally handing it to a subagent or a separate CLI session. |
 | [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. |
 | [`github-release`](skills/github-release/SKILL.md) | Creating and publishing GitHub releases. Inspects the project and its GitHub Actions workflows, creates or validates `RELEASE_GUIDE.md`, asks for the release channel, then prepares, publishes, and verifies the release. |
 
