@@ -7,7 +7,9 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | Skill | Use it when |
 | --- | --- |
 | [`full-dev`](skills/full-dev/SKILL.md) | Any feature, fix, refactor, debugging, configuration, or implementation task. Parent skill that activates the rest of the workflow. |
-| [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing development work. Build to completion, review once, fix findings, stop. |
+| [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing development work. Build to completion, verify, review once, fix findings, stop. |
+| [`bug-triage`](skills/bug-triage/SKILL.md) | A bug report, a regression, or a fix that still fails. Reproduce, find the root cause, fix once, verify. |
+| [`ship`](skills/ship/SKILL.md) | Completed work that needs a commit, push, merge, or release. Orchestrates the commit and release skills. |
 | [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`, optionally handed to a separate agent session. |
 | [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. |
 | [`github-release`](skills/github-release/SKILL.md) | Creating and publishing GitHub releases. Inspects the project and its GitHub Actions workflows, creates or validates `RELEASE_GUIDE.md`, asks for the release channel, then prepares, publishes, and verifies the release. |
@@ -44,6 +46,7 @@ The skills are plain Markdown. Some workflows call companion skills:
 
 - `full-dev` requires `/unslop`, `/ultracave` (caveman), and `ponytail`.
 - `build-and-stop` and `plan` require `/unslop` for their final prose pass.
+- `ship` requires `/caveman-commit` and, when merging, `finish-branch`.
 - `finish-branch` requires `/caveman-commit`.
 
 Install those separately before using the dependent workflow. `full-dev` treats a missing `unslop` as a hard stop.
@@ -52,11 +55,13 @@ Install those separately before using the dependent workflow. `full-dev` treats 
 
 ```
 skills/
+├── bug-triage/SKILL.md
 ├── build-and-stop/SKILL.md
 ├── finish-branch/SKILL.md
 ├── full-dev/SKILL.md
 ├── github-release/SKILL.md
-└── plan/SKILL.md
+├── plan/SKILL.md
+└── ship/SKILL.md
 ```
 
 Each directory is one skill. Supporting scripts, references, and assets belong beside its `SKILL.md`.

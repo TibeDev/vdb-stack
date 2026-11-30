@@ -1,6 +1,6 @@
 # Installing vdb-stack
 
-This guide installs the five skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
+This guide installs the seven skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
 
 - [How agent skills are installed](#how-agent-skills-are-installed)
 - [Requirements](#requirements)
@@ -54,7 +54,7 @@ List the available skills:
 npx skills add TibeDev/vdb-stack --list
 ```
 
-Install all five skills into selected agents, project scope:
+Install all seven skills into selected agents, project scope:
 
 ```bash
 npx skills add TibeDev/vdb-stack --skill '*' \
@@ -387,7 +387,7 @@ Then check that the agent sees the skill:
 - **OpenCode** — start a session and ask it to list available skills, or mention `@full-dev`.
 - **Claude Code** — type `/full-dev`; the skill should load. If it does not, check the folder name and frontmatter.
 - **Codex** — run `/skills` where supported, or ask the agent to list its skills.
-- **Cursor** — open Customize > Skills and confirm the five skills are listed.
+- **Cursor** — open Customize > Skills and confirm the seven skills are listed.
 - **GitHub Copilot CLI** — run `/skills reload`, then list the skills. In VS Code chat, type `/`.
 - **Other agents** — ask "Which skills are available?" and confirm `full-dev`, `build-and-stop`, `plan`, `finish-branch`, and `github-release` appear.
 
