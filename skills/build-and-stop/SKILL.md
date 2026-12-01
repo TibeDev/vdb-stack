@@ -11,7 +11,7 @@ This skill owns the implementation and review sequence. `full-dev` owns developm
 
 1. Follow the user's explicit requirements. Use sound judgment for unspecified details and avoid unnecessary questions.
 2. Implement the requested change to completion.
-3. Verify with the project build, typecheck, or test command. Fix failures before the review.
+3. Verify with the project build, typecheck, or test command. Fix failures before the review. Do not run visual or runtime UI checks; follow the verification scope in `full-dev`.
 4. For substantial changes, ask the user whether to run `cavecrew-reviewer` for the final review. Do not run it without approval. If approved and it is available, load it once for a review focused on bugs, regressions, and obvious omissions.
 5. Fix issues found in that review.
 6. Stop after the review and any resulting fixes. Do not start another review cycle.

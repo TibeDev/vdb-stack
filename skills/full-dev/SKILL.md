@@ -49,6 +49,13 @@ Ask one question: plan first or direct fix. If the user chooses plan, load `plan
 - Do not fan out subagents for routine work. Ask before running `cavecrew-reviewer` for a review; use `cavecrew-investigator` for location.
 - Do not paste a skill body into chat. Reference the skill by name.
 
+## Verification scope
+
+- You may run non-visual checks without asking: build, typecheck, lint, and unit tests.
+- Do not run visual or runtime UI checks unless the user explicitly asks in the current task. This includes dev servers, `tauri dev`, `npm run check:ui`, browser automation (Playwright, Puppeteer), screenshots, and manual UI walkthroughs.
+- Visual bugs are the user's job. Fix the code and stop; do not start a server or rebuild to look at the result.
+- If the only way to verify a change is visual, say so and hand it to the user instead of running it.
+
 ## Code rules
 
 - Do not add comments to source code, configuration, tests, or scripts. Add comments only when the user explicitly requests them or a required file format cannot work without them.

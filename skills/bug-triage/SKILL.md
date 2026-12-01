@@ -26,7 +26,7 @@ Use this skill when the user reports a bug, a regression, or says a fix still fa
 3. Read the smallest range that shows the flow.
 4. Name the first wrong state and the code that creates it.
 5. Apply the smallest fix at that point.
-6. Run the project build, typecheck, or test command from `AGENTS.md`.
+6. Run the project build, typecheck, or test command from `AGENTS.md`. Do not run visual or runtime UI checks (dev servers, `tauri dev`, `check:ui`, browser automation) unless the user asked; follow the verification scope in `full-dev`.
 7. Report the root cause, the change, the check, and any remaining limit.
 
 ## Output
