@@ -1,0 +1,8 @@
+{
+  "name": "opencode-safety-guard",
+  "version": "0.1.0",
+  "description": "Blocks destructive shell commands in OpenCode",
+  "type": "module",
+  "main": "index.js",
+  "private": true
+}

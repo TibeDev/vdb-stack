@@ -21,7 +21,7 @@ Planning is the task. Do not begin implementing the feature in this skill.
 
 ## 2. Research and assess feasibility
 
-Research enough to make the plan actionable. Use current primary documentation for tools, APIs, frameworks, and services when their capabilities or constraints may have changed.
+Start with the repository. Research enough to make the plan actionable, but do not repeat general best practices or known patterns. Use current primary documentation only when the answer is not in the repository and the tool, API, framework, or service is unfamiliar or may have changed.
 
 Cover the relevant items:
 
@@ -62,12 +62,20 @@ Do not implement the feature while writing the plan.
 2. Save the plan as a descriptive Markdown file, for example `plans/<feature-slug>.md`.
 3. Do not overwrite an existing plan. Choose a distinct descriptive filename if the target already exists.
 4. Confirm the file exists and that it contains the complete plan.
-5. Before presenting the plan or its summary, explicitly invoke `/unslop` and apply it to the plan's explanatory prose. Preserve technical precision, code identifiers, commands, and citations. Do not rewrite technical details in a way that changes their meaning.
-6. `full-dev` owns checking and globally installing the pstack `unslop` dependency. Do not duplicate its installation procedure here.
+5. Write the plan in plain prose. Preserve technical precision, code identifiers, commands, and citations. Do not load a UI or style skill unless the user asks for one.
+6. Do not install dependencies here.
 
 ## 5. Offer implementation with a subagent or a separate CLI session
 
-After the plan is saved, ask whether the user wants another agent to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
+After the plan is saved, ask these questions through the agent's structured question UI. Ask them before the implementation choice, so the implementation prompt can include the answers.
+
+1. Do you want a full code review after the implementation agent is done? Recommend one review pass for a big feature.
+2. Ask only when the plan changes UI: do you want a UI bug check after implementation? State that the check opens the app or browser and may take focus. Recommend yes only when the user wants visual verification.
+3. Do you want the agent to run a build or typecheck after implementation? Recommend yes.
+
+Do not ask the UI question when the plan does not change UI. Do not start a UI check without confirmation.
+
+Then ask whether the user wants another agent to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
 
 Offer:
 - Start a subagent in this session to implement it, when the harness supports subagents. Recommend this first.
@@ -101,10 +109,13 @@ If the user chooses a subagent:
 4. The subagent prompt must include:
    - The repository root and the implementation branch.
    - The saved plan path, treated as the specification.
+   - The user's answers about code review, UI check, and verification.
    - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
    - An instruction to inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the codebase.
+   - An instruction to implement all phases in the saved plan. Do not stop after each phase unless the user asks.
    - An instruction to work only on the created branch, not to switch, merge, or push unless asked.
-   - An instruction to verify with the project build, typecheck, or test command and report the commands and results.
+   - An instruction to verify with the project build, typecheck, or test command when the user approved it, and report the commands and results.
+   - An instruction to warn the user before opening the app or browser when a UI check was approved.
    - A request to report what landed, any deviation from the plan, the verification results, and what remains.
 5. Do not implement the feature in the planning session as a substitute for the subagent.
 6. If the harness runs subagents in the background, report the subagent label and session, then continue only with non-overlapping work or end the turn. Do not poll or wait for completion.
@@ -125,9 +136,10 @@ If the user chooses a CLI instead:
 9. Verify that the terminal and agent processes are running. If the window does not open or the agent exits immediately, report the exact error and the command the user can run. Do not claim a session was started unless it was actually launched and is visible.
 10. If no graphical terminal is available, stop and provide the exact interactive command for the user to run in the repository root.
 11. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
-12. Tell the implementation agent to implement on the newly created feature branch, treat the saved plan as the specification, inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the current codebase.
-13. Do not implement the feature in the planning session as a substitute for the separate agent.
-14. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.
+12. Include the user's answers about code review, UI check, and verification.
+13. Tell the implementation agent to implement all phases in the saved plan, on the newly created feature branch. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. It must warn the user before opening the app or browser when a UI check was approved.
+14. Do not implement the feature in the planning session as a substitute for the separate agent.
+15. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.
 
 ## Output
 

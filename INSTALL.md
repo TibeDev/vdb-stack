@@ -1,11 +1,12 @@
 # Installing vdb-stack
 
-This guide installs the seven skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
+This guide installs the eight skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
 
 - [How agent skills are installed](#how-agent-skills-are-installed)
 - [Requirements](#requirements)
 - [Install with the skills CLI](#install-with-the-skills-cli)
 - [Install manually](#install-manually)
+- [Copy the exact OpenCode workflow to another machine](#copy-the-exact-opencode-workflow-to-another-machine)
 - [Skill paths by agent](#skill-paths-by-agent)
 - [Agent-specific notes](#agent-specific-notes)
 - [Agents without skill discovery](#agents-without-skill-discovery)
@@ -36,7 +37,7 @@ Never rename the skill directories. Most agents use the directory name as the sk
 - Git, to clone this repository.
 - Node.js 22.20 or later if you use the optional `skills` CLI. Manual copying needs no Node.js.
 - An agent with Agent Skills support. If the agent does not support skills, see [Agents without skill discovery](#agents-without-skill-discovery).
-- The companion skills listed in [Companion skills](#companion-skills). `full-dev` refuses to run without `unslop`.
+- **Companion skills listed in [Companion skills](#companion-skills). `full-dev` needs the ultracave and ponytail plugins active.**
 
 For manual installation, clone the repository once:
 
@@ -54,7 +55,7 @@ List the available skills:
 npx skills add TibeDev/vdb-stack --list
 ```
 
-Install all seven skills into selected agents, project scope:
+Install all eight skills into selected agents, project scope:
 
 ```bash
 npx skills add TibeDev/vdb-stack --skill '*' \
@@ -146,14 +147,85 @@ To keep the clone as the single source of truth, symlink instead of copying:
 mkdir -p ~/.claude/skills
 ln -s ~/src/vdb-stack/skills/full-dev ~/.claude/skills/full-dev
 ln -s ~/src/vdb-stack/skills/build-and-stop ~/.claude/skills/build-and-stop
+ln -s ~/src/vdb-stack/skills/bug-triage ~/.claude/skills/bug-triage
 ln -s ~/src/vdb-stack/skills/plan ~/.claude/skills/plan
+ln -s ~/src/vdb-stack/skills/ship ~/.claude/skills/ship
 ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
 ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
+ln -s ~/src/vdb-stack/skills/ui-check ~/.claude/skills/ui-check
 ```
 
 Copy every skill directory, not only `SKILL.md`. Future support files must travel with the skill.
 
 On Windows, use the same layout under `%USERPROFILE%` (for example `%USERPROFILE%\.claude\skills`) or use the CLI, which handles paths itself.
+
+## Copy the exact OpenCode workflow to another machine
+
+Installing the skills alone does not copy the full workflow. The global reflexes, subagents, safety hook, and default mode live in separate OpenCode paths. This repository keeps canonical copies in `opencode/`.
+
+On the new machine:
+
+1. Install OpenCode, git, Node.js 22.20 or later, and the caveman plugin. Confirm that `~/.config/opencode/plugins/caveman` exists after the caveman install.
+2. Clone the repository.
+3. Run the installer.
+4. Merge the plugin list into the OpenCode config.
+5. Set permissions to prompt.
+6. Restart OpenCode and verify.
+
+```bash
+git clone https://github.com/TibeDev/vdb-stack.git ~/src/vdb-stack
+~/src/vdb-stack/opencode/install.sh
+```
+
+The installer symlinks the eight skills, the three `cavecrew` agents, `AGENTS.md`, `WORKFLOW.md`, the caveman default, and the safety guard. It moves conflicting files aside with a `.bak.<timestamp>` suffix. It does not overwrite silently.
+
+Merge this `plugin` array into `~/.config/opencode/opencode.json`. Keep any existing `provider` and `mcp` settings.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "./plugins/caveman",
+    "./plugins/safety-guard",
+    "@dietrichgebert/ponytail",
+    "@tarquinen/opencode-dcp@latest"
+  ]
+}
+```
+
+Merge this key into `~/.config/opencode/cli.json`. Keep the existing theme and display settings.
+
+```json
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "session": {
+    "permissions": "prompt"
+  }
+}
+```
+
+Restart OpenCode. Then verify the paths and the running workflow.
+
+```bash
+ls -l ~/.config/opencode/AGENTS.md
+ls -l ~/.config/opencode/WORKFLOW.md
+ls ~/.config/opencode/agents/*.md
+ls ~/.config/opencode/skills/full-dev/SKILL.md
+```
+
+Start a session and ask "What mode are you in?" The answer should be `ultracave`. Ask "Is ponytail active?" The answer should be level `ultra`.
+
+To let the laptop agent perform the install, send this prompt:
+
+```text
+Clone https://github.com/TibeDev/vdb-stack.git to ~/src/vdb-stack.
+Read INSTALL.md, section "Copy the exact OpenCode workflow to another machine", and apply it.
+Back up existing config files first. Ask before overwriting anything.
+Install the caveman plugin if it is missing.
+Then verify the skills, agents, AGENTS.md, WORKFLOW.md, plugin list, and permissions. Report what is missing.
+```
+
+`opencode/install.sh` is a POSIX shell script. On Windows, use WSL or copy the same files into the matching OpenCode paths without symlinks.
 
 ## Skill paths by agent
 
@@ -366,12 +438,14 @@ The workflows in this repository call other skills. Install them before using th
 
 | Required by | Skill | Install |
 | --- | --- | --- |
-| `full-dev`, `build-and-stop`, `plan` | `unslop` | `npx skills add cursor/plugins --skill unslop --global --agent '*' -y` |
-| `full-dev` | `ultracave` (caveman) | Install the caveman skill set from its distribution, then verify `/ultracave` is available. |
-| `full-dev` | `ponytail` | Install the ponytail skill from its distribution, then verify it loads at maximum level. |
+| `full-dev` | `ultracave` (caveman) | Install the caveman plugin so it injects the mode every turn. |
+| `full-dev` | `ponytail` | Install the ponytail plugin so it injects the ruleset every turn. |
+| `full-dev` | `impeccable` and `unslop` | Optional. Load together for a UI review or improvement. |
+| `full-dev` | `design-taste-frontend` and `impeccable` | Optional. Load together for new UI. |
+| `ui-check` | Browser tool or Playwright | Optional. Without one, `ui-check` offers a code and layout review. |
 | `finish-branch` | `caveman-commit` | Install the caveman skill set, then verify `/caveman-commit` is available. |
 
-Use global scope for companions, because `full-dev` may run in any project. `full-dev` stops the development workflow when `unslop` is unavailable; do not bypass that gate.
+Use global scope for companions, because `full-dev` may run in any project. `full-dev` does not load `unslop` for code tasks.
 
 ## Verify the installation
 
@@ -387,7 +461,7 @@ Then check that the agent sees the skill:
 - **OpenCode** — start a session and ask it to list available skills, or mention `@full-dev`.
 - **Claude Code** — type `/full-dev`; the skill should load. If it does not, check the folder name and frontmatter.
 - **Codex** — run `/skills` where supported, or ask the agent to list its skills.
-- **Cursor** — open Customize > Skills and confirm the seven skills are listed.
+- **Cursor** — open Customize > Skills and confirm the eight skills are listed.
 - **GitHub Copilot CLI** — run `/skills reload`, then list the skills. In VS Code chat, type `/`.
 - **Other agents** — ask "Which skills are available?" and confirm `full-dev`, `build-and-stop`, `plan`, `finish-branch`, and `github-release` appear.
 
@@ -418,7 +492,7 @@ To remove a skill, delete its directory from each agent's skills path. For a CLI
 
 - The description controls auto-invocation. Invoke the skill explicitly by name.
 - Some agents only advertise skills at session start. Start a new session after installing.
-- `full-dev` may be stopping at the `unslop` gate. Install the companion skill.
+- If a routed companion skill is missing, `full-dev` should report it. Install the companion or use the fallback path.
 
 **`npx skills` fails.**
 

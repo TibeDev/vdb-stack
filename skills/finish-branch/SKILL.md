@@ -10,7 +10,7 @@ Use this skill when the user says a feature is complete and wants the current fe
 ## Preconditions
 
 1. Identify the repository root, current branch, working tree state, configured remotes, and all available local and remote branches.
-2. Never run this workflow from `main`, `master`, or a development branch. The current branch must be a feature or task branch.
+2. Never run this workflow from `main`, `master`, or a development branch. The current branch must be a feature or task branch. On a development branch, use `ship` to commit and push directly.
 3. Identify the development target using the following exact candidate names, checking both local branches and remote-tracking branches:
    - `dev-branch`
    - `develop-branch`

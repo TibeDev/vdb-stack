@@ -1,17 +1,36 @@
 ---
 name: ship
-description: Finish completed work. Inspect the diff, commit with Conventional Commits, push when asked, merge into the development branch, and release when asked. Orchestrates existing skills instead of duplicating them.
+description: Finish completed work. Inspect the diff, commit with Conventional Commits, push when asked or when the user says done, merge a feature branch into the development branch, and release when asked.
 ---
 
 # Ship
 
-Use this skill when work is complete and the user says ship, commit, push, merge, or release.
+Use this skill when work is complete and the user says done, finished, ship, commit, push, merge, or release.
 
 ## Preflight
 
 1. Run `git status` and `git diff --stat`.
 2. Stop if unrelated changes are present. Ask which files belong to the task.
 3. Identify the current branch, the remote, and the development branch.
+4. If there are no changes to commit, report that and stop.
+
+## Intent
+
+- Commit only: commit and stop. Do not push or merge.
+- Push only: push the current branch and stop.
+- Done, finished, ship, or merge: use the branch routing below.
+- Release: use `github-release` after the work is committed.
+
+## Branch routing
+
+Development branches are `dev-branch`, `develop-branch`, `dev`, and `develop`.
+
+- On `main` or `master`: stop and ask. Never commit directly to either branch.
+- On a development branch: commit and push. Do not merge or delete the branch.
+- On a feature, fix, or task branch: run `finish-branch`. It commits, pushes, merges into the development branch, and deletes the feature branch.
+- On any other branch: ask which route to use.
+
+When the user says done or finished, treat that as approval to push and, on a feature branch, to merge and delete through `finish-branch`.
 
 ## Commit
 
@@ -21,11 +40,11 @@ Use this skill when work is complete and the user says ship, commit, push, merge
 
 ## Push
 
-Push only when the user asked to push, or when they invoked `ship` and the workflow requires it. Push to the current branch remote.
+Push to the current branch remote when the user asks to push, says done or finished, or invokes `ship` for a feature branch. Do not force push.
 
 ## Merge
 
-Use `finish-branch` when the user wants the feature branch merged into the development branch. Do not merge into `main` or `master` unless the user names that target.
+Use `finish-branch` when the current branch is a feature, fix, or task branch and the user says done, finished, ship, or merge. Do not commit before it; `finish-branch` owns the feature-branch commit. Do not merge into `main` or `master` unless the user names that target.
 
 ## Release
 
