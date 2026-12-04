@@ -7,6 +7,8 @@ description: Check a running UI for visual bugs. Warn before opening the app or 
 
 Never start a dev server, app, browser, screenshot tool, or Playwright without warning the user first. Say which command will run, which URL or window will open, and that it may take focus. Wait for confirmation. If the user is busy, stop.
 
+A static UI lint such as `npm run check:ui` is not this skill. It scans source and does not open the app. Run it with the normal build or typecheck.
+
 ## Steps
 
 1. Read the project `AGENTS.md` for the dev command, URL, test account, and browser tool.

@@ -75,6 +75,8 @@ After the plan is saved, ask these questions through the agent's structured ques
 
 Do not ask the UI question when the plan does not change UI. Do not start a UI check without confirmation.
 
+Build or typecheck means the project verification command. A project may include a static UI lint in that command, such as `npm run check:ui` in vdb-ide. That lint scans source files and does not open the app or browser. It is not the visual UI check. The UI question controls the visual check only.
+
 Then ask whether the user wants another agent to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
 
 Offer:
