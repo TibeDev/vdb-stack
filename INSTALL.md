@@ -1,6 +1,6 @@
 # Installing vdb-stack
 
-This guide installs the eight skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
+This guide installs the ten skills in this repository into AI coding agents. Most agents read the same open `SKILL.md` format, so one installation method covers all of them.
 
 - [How agent skills are installed](#how-agent-skills-are-installed)
 - [Requirements](#requirements)
@@ -55,7 +55,7 @@ List the available skills:
 npx skills add TibeDev/vdb-stack --list
 ```
 
-Install all eight skills into selected agents, project scope:
+Install all ten skills into selected agents, project scope:
 
 ```bash
 npx skills add TibeDev/vdb-stack --skill '*' \
@@ -153,6 +153,8 @@ ln -s ~/src/vdb-stack/skills/ship ~/.claude/skills/ship
 ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
 ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
 ln -s ~/src/vdb-stack/skills/ui-check ~/.claude/skills/ui-check
+ln -s ~/src/vdb-stack/skills/ui-design ~/.claude/skills/ui-design
+ln -s ~/src/vdb-stack/skills/vdb-stack-setup ~/.claude/skills/vdb-stack-setup
 ```
 
 Copy every skill directory, not only `SKILL.md`. Future support files must travel with the skill.
@@ -177,7 +179,9 @@ git clone https://github.com/TibeDev/vdb-stack.git ~/src/vdb-stack
 ~/src/vdb-stack/opencode/install.sh
 ```
 
-The installer symlinks the eight skills, the three `cavecrew` agents, `AGENTS.md`, `WORKFLOW.md`, the caveman default, and the safety guard. It moves conflicting files aside with a `.bak.<timestamp>` suffix. It does not overwrite silently.
+The installer symlinks the ten skills, the three `cavecrew` agents, `AGENTS.md`, `WORKFLOW.md`, the caveman default, and the safety guard. It moves conflicting files aside with a `.bak.<timestamp>` suffix. It does not overwrite silently.
+
+For the complete setup, including the caveman plugin, ponytail, OpenCode DCP, and every companion skill from its upstream source, load `vdb-stack-setup` or run `bash skills/vdb-stack-setup/setup.sh --check` first. The setup skill covers the manual steps below and verifies every path.
 
 Merge this `plugin` array into `~/.config/opencode/opencode.json`. Keep any existing `provider` and `mcp` settings.
 
@@ -438,14 +442,22 @@ The workflows in this repository call other skills. Install them before using th
 
 | Required by | Skill | Install |
 | --- | --- | --- |
-| `full-dev` | `ultracave` (caveman) | Install the caveman plugin so it injects the mode every turn. |
-| `full-dev` | `ponytail` | Install the ponytail plugin so it injects the ruleset every turn. |
-| `full-dev` | `impeccable` and `unslop` | Optional. Load together for a UI review or improvement. |
-| `full-dev` | `design-taste-frontend` and `impeccable` | Optional. Load together for new UI. |
+| `full-dev` | `ultracave` (caveman) | Run `npx -y github:JuliusBrussee/caveman -- --only opencode`, or install the caveman plugin so it injects the mode every turn. |
+| `full-dev` | `ponytail` | Add `@dietrichgebert/ponytail` to the OpenCode plugin array. |
+| `build-and-stop` | `deslop` | `npx skills add https://github.com/cursor/plugins --skill deslop -g` |
+| `finish-branch` | `thermo-nuclear-code-quality-review` | `npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review -g`. Optional. Offered in a subagent before commit; never automatic. |
+| `ui-design` | `impeccable` | `npx impeccable install`, or `npx skills add pbakaus/impeccable --skill impeccable -g`. Use for a new direction or full redesign. |
+| `ui-design` | `better-interface` | `npx skills add jakubkrehel/skills -g`. Use for improving the current UI, then load a targeted `better-*` skill. |
 | `ui-check` | Browser tool or Playwright | Optional. Without one, `ui-check` offers a code and layout review. |
-| `finish-branch` | `caveman-commit` | Install the caveman skill set, then verify `/caveman-commit` is available. |
+| `ship`, `finish-branch` | `caveman-commit` | Comes with the caveman install. Verify `/caveman-commit` is available. |
+| Optional maintenance | `migrate-oxlint-config` | `npx skills add https://github.com/cloudflare/oxlint-config --skill migrate-oxlint-config -g`. JS/TS only. |
+| Optional maintenance | `improve-codebase-architecture` | `npx skills add mattpocock/skills --skill improve-codebase-architecture -g`. Also install `codebase-design`, `grilling`, and `domain-modeling` from the same source. |
+| Optional | `design-taste-frontend`, `frontend-design` | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend -g` and `npx skills add anthropics/skills --skill frontend-design -g`. New-build design skills. |
+| Optional writing | `no-ai-slop`, `unslop` | `npx skills add petergyang/no-ai-slop --skill no-ai-slop -g` and `npx skills add heydamir/unslop --skill unslop -g`. Writing only, not UI or code review. |
 
-Use global scope for companions, because `full-dev` may run in any project. `full-dev` does not load `unslop` for code tasks.
+Use global scope for companions, because `full-dev` may run in any project. `unslop` is a writing skill; do not load it for code tasks or as a design skill.
+
+The `vdb-stack-setup` skill automates this table, backs up conflicting config, skips existing external skills unless `--update` is passed, and verifies every path.
 
 ## Verify the installation
 
@@ -461,7 +473,7 @@ Then check that the agent sees the skill:
 - **OpenCode** — start a session and ask it to list available skills, or mention `@full-dev`.
 - **Claude Code** — type `/full-dev`; the skill should load. If it does not, check the folder name and frontmatter.
 - **Codex** — run `/skills` where supported, or ask the agent to list its skills.
-- **Cursor** — open Customize > Skills and confirm the eight skills are listed.
+- **Cursor** — open Customize > Skills and confirm the ten skills are listed.
 - **GitHub Copilot CLI** — run `/skills reload`, then list the skills. In VS Code chat, type `/`.
 - **Other agents** — ask "Which skills are available?" and confirm `full-dev`, `build-and-stop`, `plan`, `finish-branch`, and `github-release` appear.
 

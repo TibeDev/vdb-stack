@@ -10,10 +10,6 @@ CAVEMAN=${XDG_CONFIG_HOME:-$HOME/.config}/caveman
 
 backup() {
   dest=$1
-  src=$2
-  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
-    return
-  fi
   if [ -e "$dest" ] || [ -L "$dest" ]; then
     mv "$dest" "$dest.bak.$(date +%s)"
   fi
@@ -23,7 +19,10 @@ link() {
   src=$1
   dest=$2
   mkdir -p "$(dirname "$dest")"
-  backup "$dest" "$src"
+  if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+    return
+  fi
+  backup "$dest"
   ln -s "$src" "$dest"
 }
 

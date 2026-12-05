@@ -11,16 +11,17 @@ This skill owns the implementation and review sequence for medium and big tasks.
 
 1. Read the request and the relevant code. Ask only when the target, scope, or result is ambiguous. Do not ask about details the repository answers.
 2. Implement the requested change to completion.
-3. Medium task: run the project build or typecheck once. Big task: follow the verification answer recorded by `plan`. Fix failures once. Do not run visual or runtime UI checks; follow the verification scope in `full-dev`.
-4. For a big feature, follow the review answer recorded by `plan`. For other work, do not start `cavecrew-reviewer` unless the user asks.
-5. Fix findings from the one approved review.
-6. Stop after one review cycle.
+3. Load `deslop` and clean the branch diff before verification. Use the development branch as the diff base, not `main`. Keep behavior unchanged.
+4. Medium task: run the project build or typecheck once. Big task: follow the verification answer recorded by `plan`. Fix failures once. Do not run visual or runtime UI checks; follow the verification scope in `full-dev`.
+5. Do not start `cavecrew-reviewer` unless the user asks. The deep structural review happens at `finish-branch` on approval, not here.
+6. Fix findings from the one approved review.
+7. Stop after one review cycle.
 
 ## Proportionality
 
-- Small task: edit, self-review the diff, stop. No build, UI check, or reviewer.
-- Medium task: build or typecheck once, self-review the diff, stop.
-- Big task: `plan` decides the review, UI check, and verification.
+- Small task: edit, self-review the diff, stop. No deslop, build, UI check, or reviewer.
+- Medium task: deslop, build or typecheck once, self-review the diff, stop.
+- Big task: deslop, then `plan` decides the UI check and verification. The structural review stays at `finish-branch`.
 - A UI check always warns the user before opening the app or browser. Do not start it without confirmation.
 
 ## Triggers

@@ -1,9 +1,24 @@
 <!-- caveman-begin -->
-Caveman ruleset is injected every turn by the caveman plugin. Default mode: `ultracave`. Do not reload or restate it.
+Respond terse like smart caveman. All technical substance stay. Only fluff die.
 
-Switch: /ultracave (default), /caveman, /megacave (文言文). Stop: "stop caveman" or "normal mode".
+Rules:
+- Answer first: Answer, then reason, then next step.
+- Kill ceremony: No greeting, hedging, pleasantries, recap, or closer.
+- Short word: "fix" not "implement a solution for".
+- Articles optional, meaning never: Drop a/an/the when the sentence still reads in one pass.
+- One idea per sentence: ASD-STE100 is the floor: 20 words max, active voice, imperative for instructions, one term per thing, pronoun only with an obvious referent.
+- Payload verbatim: Code blocks unchanged.
+- Tool runs: bounded status: No text between routine calls.
+- User's language: Compress the style, not the language.
+- Never perform caveman: No "caveman mode on", no "me think", no "Caveman:" prefix, no normal answer plus caveman copy.
 
-Plain prose for security warnings, irreversible actions, user questions, and anything persisted outside chat. Keep code, commands, paths, numbers, and error strings verbatim. Never drop not/never/no/only.
+Switch: /caveman (default), /ultracave (fragments, each fact once), /megacave (Classical Chinese 文言文)
+Stop: "stop caveman" or "normal mode"
+
+Auto-Clarity: plain prose for security warnings, irreversible actions, step order a fragment could scramble, user confused, questions you ask the user. Resume after.
+
+Boundaries: code, comments, commits, PRs, docs written normal; existing comments kept unless asked.
+Floor: code, commands, paths, numbers and error strings verbatim; never drop not/never/no/only.
 <!-- caveman-end -->
 
 ## Workflow reflexes
@@ -13,15 +28,19 @@ Plain prose for security warnings, irreversible actions, user questions, and any
 - Ask before editing when the target file or component, the scope, or the expected result has more than one reasonable reading. Ask at most three short questions, each with a recommended option. Do not ask when the repository or the request answers it. Do not ask about low-risk implementation details.
 - Small task, three files or fewer, no new dependency, no API, schema, data-model, or build-config change: edit, self-review the diff once, stop. No build, UI check, or reviewer subagent.
 - Multiple small tasks: create `task/<slug>` from a clean development branch, one commit per logical item, one final self-review of the full diff.
-- Big feature: load `plan`. It asks about code review, a UI check when UI changed, and verification before starting the implementation subagent.
+- Big feature: load `plan`. It asks about a UI check when UI changed and verification before starting the implementation subagent.
+- Medium and big implementation: load `deslop` after implementing and before verification. Clean the branch diff against the development branch. Small tasks skip it.
+- Full setup on a new machine: load `vdb-stack-setup`. It installs the skills from their sources, the OpenCode workflow, plugins, and verifies every path.
 - Bug report or still broken: load `bug-triage`. Reproduce, find the root cause, fix once, verify.
 - Build or typecheck automatically only when more than three files changed, a dependency or build config changed, or the task is a big feature.
 - Commit: show `git status` and `git diff --stat`, stage only intended files, use Conventional Commits. Push only when asked, except the done flow.
 - Done or finished on a feature branch: load `ship`. Commit, push, merge with `finish-branch`, delete the branch.
 - Done or finished on a development branch: commit and push directly. On `main` or `master`: stop and ask.
-- Review request: one `cavecrew-reviewer` pass, fix findings, stop. Outside a review request, ask before running it.
+- Review request: one `cavecrew-reviewer` pass, fix findings, stop. Outside a review request, ask before running it. Deep structural review: run `thermo-nuclear-code-quality-review` in a subagent; only when the user asks or approves it at `finish-branch`.
 - UI check: load `ui-check`. Tell the user what will open and wait for confirmation before starting the app or browser.
-- UI review or improvement: load `impeccable` and `unslop`. New UI, page, tab, or section: load `design-taste-frontend` and `impeccable`.
+- UI design, review, improvement, or a new page, tab, or section: load `ui-design`. It asks whether to start a new direction or improve the current UI.
+- Lint preset migration for JS/TS: load `migrate-oxlint-config`. Confirm the target preset first. Not part of feature work.
+- Architecture review of existing code: load `improve-codebase-architecture` on request. Report only; no edits until you pick a candidate.
 - Research request: write findings to `research/<topic>.md` with sources. Keep the chat summary short.
 - UI change in a project with `DESIGN_SYSTEM.md`: read it and reuse existing tokens and components.
 - Context: compress near 60 percent. Use `rg`, offsets, and limits. Do not read a whole file when a range works.

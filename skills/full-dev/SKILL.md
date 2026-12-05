@@ -20,7 +20,7 @@ Small task when all are true:
 
 Small path: edit, self-review the diff once, stop. Do not load `build-and-stop`, run a build, run a UI check, or start a reviewer subagent.
 
-Medium task when the task spans four or more files or changes a build config, but stays in one subsystem and does not change an API, schema, or data model. Implement, run the project build or typecheck once, self-review the diff, stop.
+Medium task when the task spans four or more files or changes a build config, but stays in one subsystem and does not change an API, schema, or data model. Implement through `build-and-stop`, which runs `deslop` before the build, runs the project build or typecheck once, self-reviews the diff, and stops.
 
 Big task when any are true:
 
@@ -44,9 +44,8 @@ Multiple small tasks: create `task/<slug>` from a clean development branch. If t
 5. For a big feature, load `plan` and stop implementation.
 6. For commit, push, merge, release, or a finished task, load `ship`.
 7. Route UI work:
-   - UI check: load `ui-check`. It warns before opening the app or browser.
-   - UI review or improvement: load `impeccable` and `unslop`.
-   - New UI, page, tab, or section: load `design-taste-frontend` and `impeccable`.
+   - UI check: load `ui-check`. It verifies the UI is not broken and warns before opening the app or browser.
+   - UI design, review, improvement, or a new page, tab, or section: load `ui-design`. It asks whether to start a new direction or improve the current UI.
    - Read `DESIGN_SYSTEM.md` when the project has one and reuse its tokens and components.
 
 ## Token discipline

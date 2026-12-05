@@ -12,8 +12,10 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | [`bug-triage`](skills/bug-triage/SKILL.md) | A bug report, a regression, or a fix that still fails. Reproduce, find the root cause, fix once, verify. |
 | [`ship`](skills/ship/SKILL.md) | Completed work that needs a commit, push, merge, or release. Handles feature branches and direct commits to the development branch. |
 | [`ui-check`](skills/ui-check/SKILL.md) | A requested UI check. Warn first, start the app, screenshot changed screens, check console and responsive states, report, stop. |
-| [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. |
+| [`ui-design`](skills/ui-design/SKILL.md) | UI design, review, improvement, or a new page, tab, or section. Asks whether to start a new direction or improve the current UI, then loads one design skill. |
+| [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. Offers an optional structural review before committing. |
 | [`github-release`](skills/github-release/SKILL.md) | Creating and publishing GitHub releases. Inspects the project and its GitHub Actions workflows, creates or validates `RELEASE_GUIDE.md`, asks for the release channel, then prepares, publishes, and verifies the release. |
+| [`vdb-stack-setup`](skills/vdb-stack-setup/SKILL.md) | Setting up or repairing the complete vdb-stack on a machine. Installs the skills, OpenCode workflow, plugins, and companion skills from their upstream sources, then verifies every path. |
 
 ## Install
 
@@ -48,13 +50,15 @@ The CLI symlinks skills by default and detects installed agents when `-a` is omi
 The skills are plain Markdown. Some workflows call companion skills:
 
 - `full-dev` requires the `ultracave` (caveman) and `ponytail` plugins to be installed and active.
-- `full-dev` uses `/unslop` only for UI review, never for code-task summaries.
+- `build-and-stop` uses `deslop` for medium and big implementation, after the change and before verification.
 - `ship` requires `/caveman-commit` and, when merging, `finish-branch`.
-- `finish-branch` requires `/caveman-commit`.
-- `full-dev` routes UI review to `impeccable` and `unslop`, and new UI to `design-taste-frontend` and `impeccable`. These are optional companions.
+- `finish-branch` requires `/caveman-commit`. It offers `thermo-nuclear-code-quality-review` in a subagent before committing; the review runs only when approved.
+- `ui-design` routes a new direction or full redesign to `impeccable`, and improving the current UI to `better-interface` from `jakubkrehel/skills`. These are optional companions.
 - `ui-check` needs a browser tool or Playwright. Without one, it offers a code and layout review instead.
+- `unslop` is a writing skill, not a UI skill. Do not load it for code-task summaries.
+- `vdb-stack-setup` installs every companion above from its upstream source and verifies the result.
 
-Install the commit skill before using `finish-branch`.
+Install the commit skill before using `finish-branch`. Run `vdb-stack-setup` for the complete machine setup.
 
 ## Layout
 
@@ -67,7 +71,11 @@ skills/
 ├── github-release/SKILL.md
 ├── plan/SKILL.md
 ├── ship/SKILL.md
-└── ui-check/SKILL.md
+├── ui-check/SKILL.md
+├── ui-design/SKILL.md
+└── vdb-stack-setup/
+    ├── SKILL.md
+    └── setup.sh
 opencode/
 ├── AGENTS.md
 ├── WORKFLOW.md

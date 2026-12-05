@@ -69,9 +69,8 @@ Do not implement the feature while writing the plan.
 
 After the plan is saved, ask these questions through the agent's structured question UI. Ask them before the implementation choice, so the implementation prompt can include the answers.
 
-1. Do you want a full code review after the implementation agent is done? Recommend one review pass for a big feature.
-2. Ask only when the plan changes UI: do you want a UI bug check after implementation? State that the check opens the app or browser and may take focus. Recommend yes only when the user wants visual verification.
-3. Do you want the agent to run a build or typecheck after implementation? Recommend yes.
+1. Ask only when the plan changes UI: do you want a UI bug check after implementation? State that the check opens the app or browser and may take focus. Recommend yes only when the user wants visual verification.
+2. Do you want the agent to run a build or typecheck after implementation? Recommend yes.
 
 Do not ask the UI question when the plan does not change UI. Do not start a UI check without confirmation.
 
@@ -111,7 +110,7 @@ If the user chooses a subagent:
 4. The subagent prompt must include:
    - The repository root and the implementation branch.
    - The saved plan path, treated as the specification.
-   - The user's answers about code review, UI check, and verification.
+   - The user's answers about UI check and verification.
    - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
    - An instruction to inspect the repository, follow existing conventions, and ask about material conflicts between the plan and the codebase.
    - An instruction to implement all phases in the saved plan. Do not stop after each phase unless the user asks.
@@ -138,7 +137,7 @@ If the user chooses a CLI instead:
 9. Verify that the terminal and agent processes are running. If the window does not open or the agent exits immediately, report the exact error and the command the user can run. Do not claim a session was started unless it was actually launched and is visible.
 10. If no graphical terminal is available, stop and provide the exact interactive command for the user to run in the repository root.
 11. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
-12. Include the user's answers about code review, UI check, and verification.
+12. Include the user's answers about UI check and verification.
 13. Tell the implementation agent to implement all phases in the saved plan, on the newly created feature branch. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. It must warn the user before opening the app or browser when a UI check was approved.
 14. Do not implement the feature in the planning session as a substitute for the separate agent.
 15. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command the user can run. Do not claim a session was started unless it was actually launched.

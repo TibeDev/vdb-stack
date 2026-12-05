@@ -22,6 +22,16 @@ Use this skill when the user says a feature is complete and wants the current fe
 7. Do not proceed if there are uncommitted changes, untracked files, merge/rebase activity, unresolved conflicts, or other work that could be lost. Do not stash, discard, reset, clean, or silently include unrelated work. Explain the blocker and ask the user how to proceed.
 8. Confirm that the feature branch is not the selected development branch and that the intended remote is identifiable. Never guess a remote.
 
+## Optional structural review
+
+After the preconditions pass and before the commit:
+
+1. Ask the user through the structured question UI whether to run a `thermo-nuclear-code-quality-review` on this branch before merging. Recommend it for a big feature. State that the review is strict and may request structural changes.
+2. Run it only when the user approves. Do not run it by default and never run it twice.
+3. Run the review in a subagent with fresh context. The subagent reads and applies the `thermo-nuclear-code-quality-review` skill to the full branch diff against the selected development branch, including uncommitted changes. It reports findings and does not change files. That skill sets `disable-model-invocation: true`; if the host blocks it, the subagent reads its `SKILL.md` directly and follows it.
+4. Present the findings. Fix them only with user approval, then rerun the project build or typecheck once and continue.
+5. If the user declines, continue with the commit.
+
 ## Commit and publish the feature branch
 
 1. Run `/caveman-commit` to create the feature commit using that workflow's conventions. Do not recreate or duplicate its commit-message rules here.
