@@ -24,6 +24,7 @@ Floor: code, commands, paths, numbers and error strings verbatim; never drop not
 ## Workflow reflexes
 
 - Ponytail is injected by its plugin at level ultra. Apply it to every task.
+- Code comments: never add them unless the user asks or the file format requires them. Keep existing comments.
 - Development task: load `full-dev`. Small tasks stay on its light path and do not load `build-and-stop`.
 - Ask before editing when the target file or component, the scope, or the expected result has more than one reasonable reading. Ask at most three short questions, each with a recommended option. Do not ask when the repository or the request answers it. Do not ask about low-risk implementation details.
 - Small task, three files or fewer, no new dependency, no API, schema, data-model, or build-config change: edit, self-review the diff once, stop. No build, UI check, or reviewer subagent.
