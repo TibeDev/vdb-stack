@@ -53,9 +53,9 @@ The skills are plain Markdown. Some workflows call companion skills:
 - `build-and-stop` uses `deslop` for medium and big implementation, after the change and before verification.
 - `ship` requires `/caveman-commit` and, when merging, `finish-branch`.
 - `finish-branch` requires `/caveman-commit`. It offers `thermo-nuclear-code-quality-review` in a subagent before committing; the review runs only when approved.
-- `ui-design` routes a new direction or full redesign to `impeccable`, and improving the current UI to `better-interface` from `jakubkrehel/skills`. These are optional companions.
+- `ui-design` routes a new direction or full redesign to `impeccable`, improving the current UI to `better-interface` from `jakubkrehel/skills`, and refining the current UI to `unslop` from `heydamir/unslop`. These are optional companions.
 - `ui-check` needs a browser tool or Playwright. Without one, it offers a code and layout review instead.
-- `unslop` is a writing skill, not a UI skill. Do not load it for code-task summaries.
+- `unslop` is a UI refine skill. It keeps content and structure and fixes AI-looking tells screen by screen. Do not load it for writing tasks or code-task summaries.
 - `vdb-stack-setup` installs every companion above from its upstream source and verifies the result.
 
 Install the commit skill before using `finish-branch`. Run `vdb-stack-setup` for the complete machine setup.

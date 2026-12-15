@@ -242,7 +242,7 @@ verify() {
   for name in deslop thermo-nuclear-code-quality-review migrate-oxlint-config \
     improve-codebase-architecture codebase-design grilling domain-modeling \
     impeccable better-interface design-taste-frontend frontend-design \
-    no-ai-slop unslop caveman-commit; do
+    unslop caveman-commit; do
     check_skill "$name"
   done
 
@@ -313,7 +313,7 @@ It installs or links:
   - deslop, thermo-nuclear-code-quality-review, migrate-oxlint-config
   - improve-codebase-architecture, codebase-design, grilling, domain-modeling
   - impeccable, jakubkrehel/skills, design-taste-frontend
-  - frontend-design, no-ai-slop, unslop
+  - frontend-design, unslop (heydamir/unslop, UI refine)
 
 Existing files are backed up. Existing third-party skills are skipped unless --update is passed.
 EOF
@@ -361,7 +361,6 @@ install_skill "https://github.com/mattpocock/skills" grilling
 install_skill "https://github.com/mattpocock/skills" domain-modeling
 install_skill "https://github.com/Leonxlnx/taste-skill" design-taste-frontend
 install_skill "https://github.com/anthropics/skills" frontend-design
-install_skill "https://github.com/petergyang/no-ai-slop" no-ai-slop
 install_skill "https://github.com/heydamir/unslop" unslop
 
 if skill_present better-interface; then

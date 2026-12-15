@@ -16,9 +16,9 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - `ship` handles the done flow. Development branch: commit and push. Feature branch: commit, push, merge with `finish-branch`, delete. `main` or `master`: stop and ask.
 - `finish-branch` offers a `thermo-nuclear-code-quality-review` in a subagent before committing. It runs only when approved and never twice.
 - `ui-check` checks for broken UI. It warns before opening the app or browser, then screenshots, checks console and responsive layout, and reports.
-- UI routing uses `ui-design`. It asks whether to start a new direction or improve the current UI, then loads `impeccable` or `better-interface`.
+- UI routing uses `ui-design`. It asks whether to start a new direction, improve the current UI, or refine the current UI, then loads `impeccable`, `better-interface`, or `unslop`.
 - `migrate-oxlint-config` and `improve-codebase-architecture` are on-request maintenance skills, not part of feature work.
-- `unslop` is a writing skill. It is not a UI or code-task skill.
+- `unslop` (from `heydamir/unslop`) is the UI refine skill. `ui-design` loads it only on the refine-current-UI path or an explicit unslop request. It is not a writing or code-task skill.
 
 ## Daily use
 
@@ -98,7 +98,7 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 - Ask before running `cavecrew-reviewer`; use `cavecrew-investigator` for location. Do not fan out subagents for routine work.
 - Deep structural review runs in a subagent only when requested or approved at `finish-branch`.
 - Load a skill only when its task appears. Reference it by name; never paste the body.
-- Do not load `unslop` for a code-task summary.
+- Do not load `unslop` for a code-task summary or a writing task. It is for screens only.
 - Keep chat summaries short. Put durable detail in a file.
 - Prefer a reflex in `AGENTS.md` for a one-line rule. A skill is for a multi-step workflow.
 

@@ -31,7 +31,8 @@ The setup is global for the current user. It writes to `~/.config/opencode`, `~/
 - `improve-codebase-architecture`, `codebase-design`, `grilling`, and `domain-modeling` from `mattpocock/skills`.
 - `impeccable` from `pbakaus/impeccable` for a new UI direction or full redesign.
 - The `jakubkrehel/skills` collection, including `better-interface`, for improving the current UI.
-- `design-taste-frontend` from `Leonxlnx/taste-skill`, `frontend-design` from `anthropics/skills`, `no-ai-slop` from `petergyang/no-ai-slop`, and `unslop` from `heydamir/unslop` for the remaining optional workflows.
+- `design-taste-frontend` from `Leonxlnx/taste-skill` and `frontend-design` from `anthropics/skills` for the remaining optional workflows.
+- `unslop` from `heydamir/unslop` as the UI refine skill, routed by `ui-design` on the refine-current-UI path.
 - `caveman-commit` comes with the caveman install.
 
 ## Procedure
@@ -78,7 +79,6 @@ npx -y skills add mattpocock/skills --skill domain-modeling --global --yes
 npx -y skills add jakubkrehel/skills --global --yes
 npx -y skills add Leonxlnx/taste-skill --skill design-taste-frontend --global --yes
 npx -y skills add anthropics/skills --skill frontend-design --global --yes
-npx -y skills add petergyang/no-ai-slop --skill no-ai-slop --global --yes
 npx -y skills add heydamir/unslop --skill unslop --global --yes
 npx -y impeccable@latest install --providers=opencode --scope=global
 

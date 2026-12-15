@@ -448,14 +448,15 @@ The workflows in this repository call other skills. Install them before using th
 | `finish-branch` | `thermo-nuclear-code-quality-review` | `npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review -g`. Optional. Offered in a subagent before commit; never automatic. |
 | `ui-design` | `impeccable` | `npx impeccable install`, or `npx skills add pbakaus/impeccable --skill impeccable -g`. Use for a new direction or full redesign. |
 | `ui-design` | `better-interface` | `npx skills add jakubkrehel/skills -g`. Use for improving the current UI, then load a targeted `better-*` skill. |
+| `ui-design` | `unslop` | `npx skills add heydamir/unslop --skill unslop -g`. Use for refining the current UI. |
 | `ui-check` | Browser tool or Playwright | Optional. Without one, `ui-check` offers a code and layout review. |
 | `ship`, `finish-branch` | `caveman-commit` | Comes with the caveman install. Verify `/caveman-commit` is available. |
 | Optional maintenance | `migrate-oxlint-config` | `npx skills add https://github.com/cloudflare/oxlint-config --skill migrate-oxlint-config -g`. JS/TS only. |
 | Optional maintenance | `improve-codebase-architecture` | `npx skills add mattpocock/skills --skill improve-codebase-architecture -g`. Also install `codebase-design`, `grilling`, and `domain-modeling` from the same source. |
 | Optional | `design-taste-frontend`, `frontend-design` | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend -g` and `npx skills add anthropics/skills --skill frontend-design -g`. New-build design skills. |
-| Optional writing | `no-ai-slop`, `unslop` | `npx skills add petergyang/no-ai-slop --skill no-ai-slop -g` and `npx skills add heydamir/unslop --skill unslop -g`. Writing only, not UI or code review. |
+| Optional UI refine | `unslop` | `npx skills add heydamir/unslop --skill unslop -g`. Use for refining the current UI on the `ui-design` refine path. |
 
-Use global scope for companions, because `full-dev` may run in any project. `unslop` is a writing skill; do not load it for code tasks or as a design skill.
+Use global scope for companions, because `full-dev` may run in any project. `unslop` is a UI refine skill; do not load it for writing tasks or code-task summaries.
 
 The `vdb-stack-setup` skill automates this table, backs up conflicting config, skips existing external skills unless `--update` is passed, and verifies every path.
 
