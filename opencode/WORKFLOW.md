@@ -16,9 +16,8 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - `ship` handles the done flow. Development branch: commit and push. Feature branch: commit, push, merge with `finish-branch`, delete. `main` or `master`: stop and ask.
 - `finish-branch` offers a `thermo-nuclear-code-quality-review` in a subagent before committing. It runs only when approved and never twice.
 - `ui-check` checks for broken UI. It warns before opening the app or browser, then screenshots, checks console and responsive layout, and reports.
-- UI routing uses `ui-design`. It asks whether to start a new direction, improve the current UI, or refine the current UI, then loads `impeccable`, `better-interface`, or `unslop`.
 - `migrate-oxlint-config` and `improve-codebase-architecture` are on-request maintenance skills, not part of feature work.
-- `unslop` (from `heydamir/unslop`) is the UI refine skill. `ui-design` loads it only on the refine-current-UI path or an explicit unslop request. It is not a writing or code-task skill.
+- `unslop` (from `heydamir/unslop`) is an optional UI refine skill. It is not a writing or code-task skill.
 
 ## Daily use
 
@@ -73,10 +72,6 @@ Say "commit", "push", or "release". `ship` shows the diff, stages only task file
 
 Say "check the UI" or name the screen. The agent loads `ui-check`, says what will open, and waits. After confirmation it starts the app, screenshots the changed screens at desktop and mobile widths, checks console errors and layout, stops the server, and reports. It does not fix unrelated issues.
 
-### UI design, review, or new UI
-
-Say "improve this UI" or "add this page". The agent loads `ui-design`, which asks one question: start a new direction or full redesign, or improve the current UI. A new direction loads `impeccable`. Improving the current UI loads `better-interface` from `jakubkrehel/skills`, then a targeted `better-*` skill. The agent reads `DESIGN_SYSTEM.md` when the project has one. It does not load both design skills, and it does not run `ui-check` unless the UI is broken.
-
 ### Lint preset migration
 
 Say "migrate the lint config". For a JS/TS project, the agent loads `migrate-oxlint-config`, confirms the target preset, and works one rule per commit. This is maintenance, not feature work. It does not run on Rust or Tauri code.
@@ -98,7 +93,6 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 - Ask before running `cavecrew-reviewer`; use `cavecrew-investigator` for location. Do not fan out subagents for routine work.
 - Deep structural review runs in a subagent only when requested or approved at `finish-branch`.
 - Load a skill only when its task appears. Reference it by name; never paste the body.
-- Do not load `unslop` for a code-task summary or a writing task. It is for screens only.
 - Keep chat summaries short. Put durable detail in a file.
 - Prefer a reflex in `AGENTS.md` for a one-line rule. A skill is for a multi-step workflow.
 

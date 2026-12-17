@@ -153,7 +153,6 @@ ln -s ~/src/vdb-stack/skills/ship ~/.claude/skills/ship
 ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
 ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
 ln -s ~/src/vdb-stack/skills/ui-check ~/.claude/skills/ui-check
-ln -s ~/src/vdb-stack/skills/ui-design ~/.claude/skills/ui-design
 ln -s ~/src/vdb-stack/skills/vdb-stack-setup ~/.claude/skills/vdb-stack-setup
 ```
 
@@ -446,15 +445,13 @@ The workflows in this repository call other skills. Install them before using th
 | `full-dev` | `ponytail` | Add `@dietrichgebert/ponytail` to the OpenCode plugin array. |
 | `build-and-stop` | `deslop` | `npx skills add https://github.com/cursor/plugins --skill deslop -g` |
 | `finish-branch` | `thermo-nuclear-code-quality-review` | `npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review -g`. Optional. Offered in a subagent before commit; never automatic. |
-| `ui-design` | `impeccable` | `npx impeccable install`, or `npx skills add pbakaus/impeccable --skill impeccable -g`. Use for a new direction or full redesign. |
-| `ui-design` | `better-interface` | `npx skills add jakubkrehel/skills -g`. Use for improving the current UI, then load a targeted `better-*` skill. |
-| `ui-design` | `unslop` | `npx skills add heydamir/unslop --skill unslop -g`. Use for refining the current UI. |
 | `ui-check` | Browser tool or Playwright | Optional. Without one, `ui-check` offers a code and layout review. |
 | `ship`, `finish-branch` | `caveman-commit` | Comes with the caveman install. Verify `/caveman-commit` is available. |
 | Optional maintenance | `migrate-oxlint-config` | `npx skills add https://github.com/cloudflare/oxlint-config --skill migrate-oxlint-config -g`. JS/TS only. |
 | Optional maintenance | `improve-codebase-architecture` | `npx skills add mattpocock/skills --skill improve-codebase-architecture -g`. Also install `codebase-design`, `grilling`, and `domain-modeling` from the same source. |
 | Optional | `design-taste-frontend`, `frontend-design` | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend -g` and `npx skills add anthropics/skills --skill frontend-design -g`. New-build design skills. |
-| Optional UI refine | `unslop` | `npx skills add heydamir/unslop --skill unslop -g`. Use for refining the current UI on the `ui-design` refine path. |
+| Optional UI | `better-interface` | `npx skills add jakubkrehel/skills -g`. Use for improving the current UI, then load a targeted `better-*` skill. |
+| Optional UI refine | `unslop` | `npx skills add heydamir/unslop --skill unslop -g`. Use for refining the current UI. |
 
 Use global scope for companions, because `full-dev` may run in any project. `unslop` is a UI refine skill; do not load it for writing tasks or code-task summaries.
 

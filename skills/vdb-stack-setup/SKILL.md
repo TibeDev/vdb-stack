@@ -13,7 +13,7 @@ The setup is global for the current user. It writes to `~/.config/opencode`, `~/
 
 ### From this repository
 
-- The vdb-stack skills, including `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `ui-check`, `ui-design`, and this setup skill.
+- The vdb-stack skills, including `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `ui-check`, and this setup skill.
 - `AGENTS.md`, `WORKFLOW.md`, the three `cavecrew` agents, and the safety-guard plugin.
 - `~/.config/caveman/config.json` with `defaultMode: "ultracave"`.
 
@@ -29,10 +29,9 @@ The setup is global for the current user. It writes to `~/.config/opencode`, `~/
 - `deslop` and `thermo-nuclear-code-quality-review` from `cursor/plugins`.
 - `migrate-oxlint-config` from `cloudflare/oxlint-config`.
 - `improve-codebase-architecture`, `codebase-design`, `grilling`, and `domain-modeling` from `mattpocock/skills`.
-- `impeccable` from `pbakaus/impeccable` for a new UI direction or full redesign.
-- The `jakubkrehel/skills` collection, including `better-interface`, for improving the current UI.
+- The `jakubkrehel/skills` collection, including `better-interface`, as an optional UI skill.
 - `design-taste-frontend` from `Leonxlnx/taste-skill` and `frontend-design` from `anthropics/skills` for the remaining optional workflows.
-- `unslop` from `heydamir/unslop` as the UI refine skill, routed by `ui-design` on the refine-current-UI path.
+- `unslop` from `heydamir/unslop` as an optional UI refine skill.
 - `caveman-commit` comes with the caveman install.
 
 ## Procedure
@@ -80,7 +79,6 @@ npx -y skills add jakubkrehel/skills --global --yes
 npx -y skills add Leonxlnx/taste-skill --skill design-taste-frontend --global --yes
 npx -y skills add anthropics/skills --skill frontend-design --global --yes
 npx -y skills add heydamir/unslop --skill unslop --global --yes
-npx -y impeccable@latest install --providers=opencode --scope=global
 
 # 4. Plugins and permissions in ~/.config/opencode/opencode.json and cli.json
 #    Use the array and key shown by opencode/install.sh, or rerun the script.
@@ -103,7 +101,7 @@ Then check the running session:
 
 - The mode is `ultracave` without a manual prompt.
 - Ponytail is active at level `ultra`.
-- `full-dev`, `build-and-stop`, `plan`, `ui-design`, and `finish-branch` are listed.
+- `full-dev`, `build-and-stop`, `plan`, and `finish-branch` are listed.
 - A destructive command such as `rm -rf /` is blocked by the safety guard.
 - `thermo-nuclear-code-quality-review` runs only when requested or approved at `finish-branch`.
 - `improve-codebase-architecture` runs only on request.

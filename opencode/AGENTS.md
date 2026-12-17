@@ -39,7 +39,6 @@ Floor: code, commands, paths, numbers and error strings verbatim; never drop not
 - Done or finished on a development branch: commit and push directly. On `main` or `master`: stop and ask.
 - Review request: one `cavecrew-reviewer` pass, fix findings, stop. Outside a review request, ask before running it. Deep structural review: run `thermo-nuclear-code-quality-review` in a subagent; only when the user asks or approves it at `finish-branch`.
 - UI check: load `ui-check`. Tell the user what will open and wait for confirmation before starting the app or browser.
-- UI design, review, improvement, or a new page, tab, or section: load `ui-design`. It asks whether to start a new direction or improve the current UI.
 - Lint preset migration for JS/TS: load `migrate-oxlint-config`. Confirm the target preset first. Not part of feature work.
 - Architecture review of existing code: load `improve-codebase-architecture` on request. Report only; no edits until you pick a candidate.
 - Research request: write findings to `research/<topic>.md` with sources. Keep the chat summary short.

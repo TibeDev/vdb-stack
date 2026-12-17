@@ -92,27 +92,6 @@ install_skill() {
   fi
 }
 
-install_impeccable() {
-  if [ -f "$CONFIG/skills/impeccable/SKILL.md" ] || [ -f "$HOME/.agents/skills/impeccable/SKILL.md" ]; then
-    if [ "$UPDATE" -eq 1 ]; then
-      say "Updating impeccable"
-      if ! npx -y impeccable@latest update; then
-        warn "could not update impeccable; run: npx impeccable update"
-      fi
-    else
-      say "Skipping impeccable (already present; use --update to refresh)"
-    fi
-    return
-  fi
-  say "Installing impeccable"
-  if ! npx -y impeccable@latest install --providers=opencode --scope=global; then
-    warn "impeccable installer failed; trying the skills CLI"
-    if ! npx -y skills add pbakaus/impeccable --skill impeccable --global --yes -a opencode -a claude-code; then
-      warn "could not install impeccable"
-    fi
-  fi
-}
-
 backup() {
   local file=$1
   [ -e "$file" ] || [ -L "$file" ] || return 0
@@ -241,8 +220,7 @@ verify() {
 
   for name in deslop thermo-nuclear-code-quality-review migrate-oxlint-config \
     improve-codebase-architecture codebase-design grilling domain-modeling \
-    impeccable better-interface design-taste-frontend frontend-design \
-    unslop caveman-commit; do
+    better-interface design-taste-frontend frontend-design unslop caveman-commit; do
     check_skill "$name"
   done
 
@@ -312,7 +290,7 @@ It installs or links:
   - ponytail and opencode-dcp
   - deslop, thermo-nuclear-code-quality-review, migrate-oxlint-config
   - improve-codebase-architecture, codebase-design, grilling, domain-modeling
-  - impeccable, jakubkrehel/skills, design-taste-frontend
+  - jakubkrehel/skills, design-taste-frontend
   - frontend-design, unslop (heydamir/unslop, UI refine)
 
 Existing files are backed up. Existing third-party skills are skipped unless --update is passed.
@@ -379,8 +357,6 @@ else
   fi
 fi
 
-install_impeccable
-
 say ""
 FAILURES=0
 verify
@@ -397,6 +373,6 @@ Setup complete.
 Restart OpenCode. Then verify:
   1. The mode is ultracave without a manual prompt.
   2. Ponytail is active at level ultra.
-  3. full-dev, build-and-stop, plan, ui-design, and finish-branch are listed.
+  3. full-dev, build-and-stop, plan, and finish-branch are listed.
   4. rm -rf / is blocked by the safety guard.
 EOF

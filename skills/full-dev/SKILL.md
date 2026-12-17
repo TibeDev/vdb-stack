@@ -45,7 +45,6 @@ Multiple small tasks: create `task/<slug>` from a clean development branch. If t
 6. For commit, push, merge, release, or a finished task, load `ship`.
 7. Route UI work:
    - UI check: load `ui-check`. It verifies the UI is not broken and warns before opening the app or browser.
-   - UI design, review, improvement, or a new page, tab, or section: load `ui-design`. It asks whether to start a new direction or improve the current UI.
    - Read `DESIGN_SYSTEM.md` when the project has one and reuse its tokens and components.
 
 ## Token discipline
