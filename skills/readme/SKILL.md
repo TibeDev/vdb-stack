@@ -52,7 +52,7 @@ Core rules:
 
 - Confirm every relative image and link path exists.
 - Run the repository's docs check if it has one. If it fails on an unrelated pre-existing issue, report that instead of changing unrelated files.
-- Preview locally: open the README in an editor with Markdown preview (for example VS Code `code README.md`, then `Ctrl+Shift+V`), or run `grip README.md 6419` and open `http://127.0.0.1:6419` when grip is available. Check that the logo, hero, and screenshot table render with their images.
+- Preview locally before committing or pushing. Install a renderer if none exists: run `grip README.md 6419` (install with `pipx install grip` or `pip install --user grip` when missing) and open `http://127.0.0.1:6419`, or use `npx markdown-preview` / an editor preview. Confirm the logo, hero, and screenshot table render with their images.
 - If no preview is possible, say so plainly. Do not claim a visual check you did not do.
 
 ## 5. Report and commit
