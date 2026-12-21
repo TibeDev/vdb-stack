@@ -150,6 +150,24 @@ If the user chooses a CLI instead:
 14. Do not implement the feature in the planning session as a substitute for the separate agent.
 15. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command per task for the user to run. Do not claim a session was started unless it was actually launched.
 
+## 6. Merge completed task branches
+
+This section applies only in multi-task mode. Do not merge task branches from the planning session, and do not ask the task agents to merge them.
+
+1. Wait until every task agent has finished and reported success. If any task failed, did not finish, or left uncommitted changes, stop. Report each task's state and every running agent, branch, and worktree; do not start the merge.
+2. Create a dedicated integration branch from the same fetched development branch tip used for the task branches, plus a clean integration worktree using the same rules as section 5. Check the name for local and remote collisions. Leave the task branches and worktrees untouched.
+3. Spawn one separate merge agent, with fresh context, in the integration worktree root. Do not reuse any task agent.
+4. The merge agent prompt must include:
+   - The repository root, the integration worktree root, the integration branch, the development branch base, every task branch, every task plan path, and every task agent's report.
+   - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
+   - An instruction to merge each task branch into the integration branch one at a time, preserving every task's changes.
+   - An instruction to resolve conflicts by reading the task plans and affected code, keep every task's intended behavior, and never discard a change to make a conflict disappear. If a conflict or behavioral interaction is ambiguous, stop and report it instead of guessing.
+   - The user's answers about verification and UI check. After each merge and on the final integrated branch, run the project build, typecheck, and test command the user approved. If a merge breaks verification, fix the integration on the integration branch without rewriting or editing task branches; if it cannot be fixed, stop, report the failure, and leave the integration branch unmerged.
+   - An instruction not to switch or modify the task branches or worktrees, not to push, and not to merge into the development branch unless asked.
+   - A request to report every merged branch, every conflict and how it was resolved, the exact verification commands and results, and anything unresolved.
+5. If no project verification command exists, tell the user the integrated branch is unverified. Do not claim it breaks nothing.
+6. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask.
+
 ## Output
 
-Give every saved plan path and a concise summary of the task split and key decisions. If tasks were grouped or serialized, say why. Then present the implementation choice once through the structured UI. Do not repeat the entire plan or plans in the response unless the user asks for them. After starting subagents, name each task's label, session, branch, and worktree. After launching a CLI, name each visible terminal window and session so the user can follow it.
+Give every saved plan path and a concise summary of the task split and key decisions. If tasks were grouped or serialized, say why. Then present the implementation choice once through the structured UI. Do not repeat the entire plan or plans in the response unless the user asks for them. After starting subagents, name each task's label, session, branch, and worktree. After launching a CLI, name each visible terminal window and session so the user can follow it. In multi-task mode, once every task agent has reported success, proceed to section 6.
