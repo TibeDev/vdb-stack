@@ -6,7 +6,11 @@ smallest install path. Do not paste deep reference docs into the README.
 -->
 
 <p align="center">
-  <img src="{{LOGO_PATH}}" width="96" height="96" alt="{{PROJECT_NAME}} logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="{{LOGO_DARK_PATH}}">
+    <source media="(prefers-color-scheme: light)" srcset="{{LOGO_LIGHT_PATH}}">
+    <img src="{{LOGO_LIGHT_PATH}}" alt="{{PROJECT_NAME}} logo" width="100%">
+  </picture>
 </p>
 
 <h1 align="center">{{PROJECT_NAME}}</h1>

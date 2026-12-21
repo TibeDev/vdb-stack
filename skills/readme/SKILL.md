@@ -24,7 +24,7 @@ Ask one concise round of questions only for things the repository cannot answer.
 
 Ask about:
 
-1. **Visuals.** Logo, hero image, screenshots, badges, or none. Offer to reuse existing assets or capture fresh screenshots when the repo has tooling for it. Never start an app, browser, or screenshot command until the user confirms; say what will open first.
+1. **Visuals.** Logo, hero image, screenshots, badges, or none. Ask for a **light** logo (for light mode) and a **dark** logo (for dark mode) when a logo is wanted. Offer to reuse existing assets or capture fresh screenshots when the repo has tooling for it. Never start an app, browser, or screenshot command until the user confirms; say what will open first.
 2. **Optional sections.** Which sections fit this repo: Install, Quick start, Screenshots, Configuration, Docs links, Architecture, Contributing, License, Credits. Recommend a sensible default from what you found.
 3. **Anything important to show or hide.** Private setup notes, unreleased features, or details the user does not want public. Skip this if nothing sensitive turned up.
 
@@ -36,7 +36,7 @@ Read [`assets/README.template.md`](assets/README.template.md) before writing. It
 
 Core rules:
 
-- Open with a centered logo if the repo has one, the project name, a one-line tagline, and a short row of primary links (docs, marketplace, live demo, API, releases).
+- Open with a centered logo if the repo has one, using the light and dark files with `<picture>` and `prefers-color-scheme` so it follows the viewer's theme. Then the project name, a one-line tagline, and a short row of primary links (docs, marketplace, live demo, API, releases).
 - Put one hero screenshot below the links when the project has a UI. A wide screenshot at `width="100%"` beats several small ones.
 - Keep the intro to one or two short sentences. Say what it is and who it is for. Avoid hype.
 - Use **What you get** with bold-lead bullets. Each bullet is one concrete benefit, usually one sentence. Do not list every file type, language, or dependency.
