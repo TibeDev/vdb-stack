@@ -15,6 +15,7 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature branch, merging it into `dev`/`develop`, pushing, and deleting the branch locally and remotely. Offers an optional structural review before committing. |
 | [`github-release`](skills/github-release/SKILL.md) | Creating and publishing GitHub releases. Inspects the project and its GitHub Actions workflows, creates or validates `RELEASE_GUIDE.md`, asks for the release channel, then prepares, publishes, and verifies the release. |
 | [`readme`](skills/readme/SKILL.md) | Writing or rewriting a repository README. Inspects the repo, asks about optional visuals and sections, then builds a short, screenshot-friendly README from a template. |
+| [`vdb-design`](skills/vdb-design/SKILL.md) | Creating, reviewing or improving distinctive websites and interfaces. Enforces art-directed composition, typography and visual identity, and bans generic AI design patterns. |
 | [`vdb-stack-setup`](skills/vdb-stack-setup/SKILL.md) | Setting up or repairing the complete vdb-stack on a machine. Installs the skills, OpenCode workflow, plugins, and companion skills from their upstream sources, then verifies every path. |
 
 ## Install
@@ -74,6 +75,7 @@ skills/
 │   └── assets/README.template.md
 ├── ship/SKILL.md
 ├── ui-check/SKILL.md
+├── vdb-design/SKILL.md
 └── vdb-stack-setup/
     ├── SKILL.md
     └── setup.sh

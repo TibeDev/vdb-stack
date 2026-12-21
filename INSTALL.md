@@ -154,6 +154,7 @@ ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
 ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
 ln -s ~/src/vdb-stack/skills/readme ~/.claude/skills/readme
 ln -s ~/src/vdb-stack/skills/ui-check ~/.claude/skills/ui-check
+ln -s ~/src/vdb-stack/skills/vdb-design ~/.claude/skills/vdb-design
 ln -s ~/src/vdb-stack/skills/vdb-stack-setup ~/.claude/skills/vdb-stack-setup
 ```
 
