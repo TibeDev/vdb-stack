@@ -168,6 +168,18 @@ This section applies only in multi-task mode. Do not merge task branches from th
 5. If no project verification command exists, tell the user the integrated branch is unverified. Do not claim it breaks nothing.
 6. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask.
 
+## 7. Clean up finished worktrees
+
+Worktrees consume full checkouts and build artifacts. Clean them up after the work is merged or abandoned so they do not accumulate. Cleanup requires the user's explicit approval.
+
+1. List every worktree with `git worktree list` and match each one to its task, branch, and status.
+2. Remove a worktree only when its branch is merged into the development branch, or the user confirms the task is abandoned. Never remove the main checkout or the integration worktree while it is still needed.
+3. Before removing, check the worktree for uncommitted and untracked changes with `git status --short`. If any exist, stop and ask the user. Never discard unmerged work without explicit confirmation.
+4. Remove each finished worktree with the harness worktree tool when one exists, otherwise `git worktree remove <worktree-path>`. If removal fails because of untracked build artifacts, ask before using `git worktree remove --force`.
+5. Run `git worktree prune` to drop stale metadata.
+6. Delete task branches that are merged and no longer needed, with `git branch -d <branch>`. Never use `-D` without explicit confirmation.
+7. Report every removed worktree and branch, and every worktree left in place with the reason.
+
 ## Output
 
 Give every saved plan path and a concise summary of the task split and key decisions. If tasks were grouped or serialized, say why. Then present the implementation choice once through the structured UI. Do not repeat the entire plan or plans in the response unless the user asks for them. After starting subagents, name each task's label, session, branch, and worktree. After launching a CLI, name each visible terminal window and session so the user can follow it. In multi-task mode, once every task agent has reported success, proceed to section 6.
