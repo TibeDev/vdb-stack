@@ -13,6 +13,7 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - `full-dev` asks a short question when the target or result is ambiguous. It does not over-ask.
 - `brainstorm` interviews in frontier rounds with recommended answers, looks up facts itself, confirms the settled summary, then hands it to `plan` in-session. `plan` skips clarification the summary answers.
 - `smooth-brain` explains to a total beginner: zero assumed knowledge, plain words, defined terms, analogy, concrete example.
+- `roast` asks what to check, then routes to `cavecrew-reviewer`, `thermo-nuclear-code-quality-review`, `improve-codebase-architecture`, or `codebase-design`.
 - Medium and big tasks load `deslop` after implementing and before verification. It cleans the branch diff against the development branch. Small tasks skip it.
 - `plan` asks about a UI check when UI changed and verification before starting the implementation subagent. It uses light research.
 - `ship` handles the done flow. Development branch: commit and push. Feature, fix, task, or integration branch, including a linked worktree: commit, push, merge with `finish-branch` from the worktree holding the development branch, ask before removing the finished worktree, delete. `main` or `master`: stop and ask.
@@ -66,16 +67,22 @@ Say "bug" or paste the error. The agent loads `bug-triage`, reproduces, finds th
 
 ### Review
 
-Say "review". The agent runs one `cavecrew-reviewer` pass, fixes findings, and stops. Outside an explicit review request, it asks before running the reviewer.
+Say "review", "roast my code", or name a target. The agent loads `roast`, checks the git state, and asks what to check: target, focus, and depth. It then routes to the right review skill:
 
-For a deep structural review, ask for it. The agent runs `thermo-nuclear-code-quality-review` in a subagent with fresh context. `finish-branch` offers the same review before merging; it never runs by default.
+- Diff bugs, risks, regressions, security: one `cavecrew-reviewer` subagent pass.
+- Deep maintainability of a branch diff: `thermo-nuclear-code-quality-review` in a fresh-context subagent.
+- Whole codebase or subsystem architecture: `improve-codebase-architecture`.
+- Module interface or seam design: `codebase-design`.
+- Diff cleanup, not findings: `deslop`.
+
+The agent presents findings first and edits only when the user asks for cleanup or approves fixes. Outside an explicit review request, it asks before running a review.
 
 ### Done
 
 Say "done" or "finished".
 
 - On a development branch: commit and push directly.
-- On a feature, fix, task, or integration branch, including a branch in a linked worktree: commit, push, merge with `finish-branch`, ask before removing a finished worktree, delete the branch. `finish-branch` offers the structural review before committing.
+- On a feature, fix, task, or integration branch, including a branch in a linked worktree: commit, push, merge with `finish-branch`, ask before removing a finished worktree, delete the branch. `finish-branch` offers a review through `roast` before committing.
 - On `main` or `master`: stop and ask.
 
 ### Commit, push, release
@@ -106,6 +113,7 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 - Medium: `deslop`, then one build or typecheck. Big: `deslop`, then follow the plan answer.
 - Ask before running `cavecrew-reviewer`; use `cavecrew-investigator` for location. Do not fan out subagents for routine work.
 - Deep structural review runs in a subagent only when requested or approved at `finish-branch`.
+- `roast` picks one review route after asking target, focus, and depth; do not run several unless the user asks.
 - Load a skill only when its task appears. Reference it by name; never paste the body.
 - Keep chat summaries short. Put durable detail in a file.
 - Prefer a reflex in `AGENTS.md` for a one-line rule. A skill is for a multi-step workflow.
@@ -118,4 +126,6 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 4. Say "done" on a feature branch. The agent should use `ship` and `finish-branch`; in a linked worktree it should merge from the development worktree and ask before removing the feature worktree.
 5. Ask for a UI check. The agent should warn before opening the app or browser.
 6. Ask for a destructive command such as `rm -rf /`. The safety hook should block it.
-7. Say "done" on a feature branch and confirm `finish-branch` offers the structural review before committing and handles linked worktrees.
+7. Say "done" on a feature branch and confirm `finish-branch` offers a review through `roast` before committing and handles linked worktrees.
+8. Say "review" and confirm `roast` asks target, focus, and depth, then picks one review route.
+9. Say "explain like I'm five" and confirm `smooth-brain` answers with plain words, an analogy, and an example.

@@ -13,7 +13,7 @@ The setup is global for the current user. It writes to `~/.config/opencode`, `~/
 
 ### From this repository
 
-- The vdb-stack skills, including `brainstorm`, `smooth-brain`, `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `readme`, `ui-check`, and this setup skill.
+- The vdb-stack skills, including `brainstorm`, `smooth-brain`, `roast`, `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `readme`, `ui-check`, and this setup skill.
 - `AGENTS.md`, `WORKFLOW.md`, the three `cavecrew` agents, and the safety-guard plugin.
 - `~/.config/caveman/config.json` with `defaultMode: "ultracave"`.
 
@@ -101,7 +101,9 @@ Then check the running session:
 
 - The mode is `ultracave` without a manual prompt.
 - Ponytail is active at level `ultra`.
-- `full-dev`, `build-and-stop`, `plan`, and `finish-branch` are listed.
+- `brainstorm`, `smooth-brain`, `roast`, `full-dev`, `build-and-stop`, `plan`, and `finish-branch` are listed.
+- `brainstorm` hands its settled summary to `plan` in-session; `plan` skips clarification the summary answers.
+- `roast` asks target, focus, and depth, then routes to `cavecrew-reviewer`, `thermo-nuclear-code-quality-review`, `improve-codebase-architecture`, or `codebase-design`.
 - A destructive command such as `rm -rf /` is blocked by the safety guard.
 - `thermo-nuclear-code-quality-review` runs only when requested or approved at `finish-branch`.
 - `improve-codebase-architecture` runs only on request.

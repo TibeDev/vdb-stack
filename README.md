@@ -9,6 +9,7 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`; multi-task mode gives each task its own branch/worktree and merges through an integration worktree. |
 | [`brainstorm`](skills/brainstorm/SKILL.md) | Brainstorming an idea or feature through relentless frontier-round interviews with recommended answers, confirming shared understanding, then handing the settled summary to `plan`. |
 | [`smooth-brain`](skills/smooth-brain/SKILL.md) | Explaining something to a total beginner: zero assumed knowledge, plain words, defined terms, one analogy, one concrete example. |
+| [`roast`](skills/roast/SKILL.md) | Reviewing code, a diff, a branch, a PR, a module interface, or the codebase architecture. Asks target, focus, and depth, then routes to the right review skill. |
 | [`full-dev`](skills/full-dev/SKILL.md) | Any feature, fix, refactor, debugging, configuration, or implementation task. Parent skill that activates the rest of the workflow. |
 | [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing medium and large development work. Verify once when warranted, review once when asked, fix findings, stop. |
 | [`bug-triage`](skills/bug-triage/SKILL.md) | A bug report, a regression, or a fix that still fails. Reproduce, find the root cause, fix once, verify. |
@@ -55,7 +56,7 @@ The skills are plain Markdown. Some workflows call companion skills:
 - `full-dev` requires the `ultracave` (caveman) and `ponytail` plugins to be installed and active.
 - `build-and-stop` uses `deslop` for medium and big implementation, after the change and before verification.
 - `ship` requires `/caveman-commit` and, when merging, `finish-branch`.
-- `finish-branch` requires `/caveman-commit`. It offers `thermo-nuclear-code-quality-review` in a subagent before committing; the review runs only when approved.
+- `finish-branch` requires `/caveman-commit`. It offers a review through `roast` in a subagent before committing; the review runs only when approved.
 - `ui-check` needs a browser tool or Playwright. Without one, it offers a code and layout review instead.
 - `unslop` (from `heydamir/unslop`) and `better-interface` (from `jakubkrehel/skills`) are optional UI skills. Do not load `unslop` for writing tasks or code-task summaries.
 - `vdb-stack-setup` installs every companion above from its upstream source and verifies the result.
@@ -76,6 +77,7 @@ skills/
 ├── readme/
 │   ├── SKILL.md
 │   └── assets/README.template.md
+├── roast/SKILL.md
 ├── ship/SKILL.md
 ├── smooth-brain/SKILL.md
 ├── ui-check/SKILL.md

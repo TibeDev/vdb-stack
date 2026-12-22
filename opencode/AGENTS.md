@@ -40,7 +40,7 @@ Floor: code, commands, paths, numbers and error strings verbatim; never drop not
 - Commit: show `git status` and `git diff --stat`, stage only intended files, use Conventional Commits. Push only when asked, except the done flow.
 - Done or finished on a feature, fix, task, or integration branch: load `ship`. Commit, push, merge with worktree-aware `finish-branch`, ask before removing a finished worktree, delete the branch.
 - Done or finished on a development branch: commit and push directly. On `main` or `master`: stop and ask.
-- Review request: one `cavecrew-reviewer` pass, fix findings, stop. Outside a review request, ask before running it. Deep structural review: run `thermo-nuclear-code-quality-review` in a subagent; only when the user asks or approves it at `finish-branch`.
+- Review request ("review", "code review", "roast my code", "review this diff", "audit this"): load `roast`. Ask what to check, then route: `cavecrew-reviewer` for diff bugs, `thermo-nuclear-code-quality-review` for deep maintainability, `improve-codebase-architecture` for whole codebase, `codebase-design` for interface design. Present findings; fix only approved findings; stop.
 - UI check: load `ui-check`. Tell the user what will open and wait for confirmation before starting the app or browser.
 - Lint preset migration for JS/TS: load `migrate-oxlint-config`. Confirm the target preset first. Not part of feature work.
 - Architecture review of existing code: load `improve-codebase-architecture` on request. Report only; no edits until you pick a candidate.
