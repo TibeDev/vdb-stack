@@ -105,7 +105,8 @@ Before starting any implementation agent, prepare a dedicated feature branch fro
 7. Single task: create and check out the new feature branch directly from the latest fetched development branch tip. Do not create it from the current branch if that branch is not the selected development branch.
 8. Multi-task: leave the main checkout on its current branch. For each task, create its own branch at the fetched development branch tip and its own git worktree outside the repository root, for example `../<repo-name>-<task-slug>`. Use the harness worktree tool when one exists; otherwise run `git worktree add <worktree-path> -b <branch> <base-ref>`. Use a unique path and do not overwrite an existing directory.
 9. Verify that each new branch points to the selected development branch's fetched tip. Verify that the single-task working tree or each multi-task worktree is clean.
-10. If branch or worktree creation or verification fails, stop. Report which tasks have valid isolation and which do not. Do not launch implementation agents until every selected task has its own valid branch and worktree.
+10. Record the absolute worktree path and current branch for every task. Subagents and terminals may inherit the planning session's working directory (the main checkout). Do not assume a spawned agent runs inside its worktree; every implementation prompt must set the working directory explicitly as described below.
+11. If branch or worktree creation or verification fails, stop. Report which tasks have valid isolation and which do not. Do not launch implementation agents until every selected task has its own valid branch and worktree.
 
 ### Start a subagent
 
@@ -113,9 +114,10 @@ If the user chooses a subagent:
 
 1. Confirm the harness exposes a subagent tool. If it does not, say so and offer the CLI option instead. Do not pretend a subagent started.
 2. Use the implementation branch created and verified above. In multi-task mode, use each task's own branch and worktree.
-3. Spawn one subagent per planned task, in parallel when the harness supports background subagents. Single task: spawn exactly one subagent in the repository root. Multi-task: spawn one subagent in each task's worktree root. Prefer a coding or implementation agent type when one exists; otherwise use the general agent. Each subagent starts with fresh context, so each prompt must be self-contained.
+3. Spawn one subagent per planned task, in parallel when the harness supports background subagents. Single task: spawn exactly one subagent for the repository root. Multi-task: spawn one subagent per task, with each prompt targeting that task's worktree root. Prefer a coding or implementation agent type when one exists; otherwise use the general agent. Each subagent starts with fresh context, so each prompt must be self-contained.
 4. Each subagent prompt must include:
    - Single task: the repository root and the implementation branch. Multi-task: that task's worktree root, implementation branch, and the absolute path of the main repository so it can read its plan file.
+   - Working directory rules: the subagent may inherit the planning session's directory, so it must not rely on its default working directory. In multi-task mode it must use the assigned worktree's absolute path for every file operation and set the worktree root as the working directory for every shell command (the harness `workdir` option or `cd <worktree-root> && ...`). Before changing anything, it must confirm `git -C <worktree-root> branch --show-current` equals its assigned branch and `git -C <worktree-root> status --short` is clean. It must never run git commands or edit files in the main checkout. In single-task mode it must confirm the repository root is on the implementation branch before changing anything.
    - The saved plan path, treated as the specification. In multi-task mode, give only that task's plan as its specification.
    - The user's answers about UI check and verification, including any per-task override.
    - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
@@ -146,7 +148,7 @@ If the user chooses a CLI instead:
 10. If no graphical terminal is available, stop and provide the exact interactive command per task for the user to run in the repository root or task worktree root.
 11. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
 12. Include the user's answers about UI check and verification, including any per-task override.
-13. Tell the implementation agent to implement all phases in that task's saved plan, on that task's newly created feature branch and worktree. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. In multi-task mode, tell it other tasks run in parallel, to stay inside its worktree and task scope, and to stop and report a conflict instead of editing another task's files. It must warn the user before opening the app or browser when a UI check was approved.
+13. Tell the implementation agent to implement all phases in that task's saved plan, on that task's newly created feature branch and worktree. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. In multi-task mode, tell it other tasks run in parallel, to stay inside its worktree and task scope, and to stop and report a conflict instead of editing another task's files. It must warn the user before opening the app or browser when a UI check was approved. Also give it the explicit working directory rules from the subagent prompt: use the worktree's absolute path for every file operation and shell command, verify the worktree branch and clean status before changing anything, and never run git or edit files in the main checkout.
 14. Do not implement the feature in the planning session as a substitute for the separate agent.
 15. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command per task for the user to run. Do not claim a session was started unless it was actually launched.
 
@@ -159,6 +161,7 @@ This section applies only in multi-task mode. Do not merge task branches from th
 3. Spawn one separate merge agent, with fresh context, in the integration worktree root. Do not reuse any task agent.
 4. The merge agent prompt must include:
    - The repository root, the integration worktree root, the integration branch, the development branch base, every task branch, every task plan path, and every task agent's report.
+   - Working directory rules: the merge agent may inherit the planning session's directory, so it must not rely on its default working directory. It must use the integration worktree's absolute path for every file operation and set the integration worktree root as the working directory for every shell command, including `git -C <integration-worktree-root>`. Before changing anything, it must confirm `git -C <integration-worktree-root> branch --show-current` equals the integration branch and `git -C <integration-worktree-root> status --short` is clean. It must never run git commands or edit files in the main checkout.
    - An instruction to read and follow the `full-dev` skill before changing anything, with `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
    - An instruction to merge each task branch into the integration branch one at a time, preserving every task's changes.
    - An instruction to resolve conflicts by reading the task plans and affected code, keep every task's intended behavior, and never discard a change to make a conflict disappear. If a conflict or behavioral interaction is ambiguous, stop and report it instead of guessing.
@@ -166,7 +169,7 @@ This section applies only in multi-task mode. Do not merge task branches from th
    - An instruction not to switch or modify the task branches or worktrees, not to push, and not to merge into the development branch unless asked.
    - A request to report every merged branch, every conflict and how it was resolved, the exact verification commands and results, and anything unresolved.
 5. If no project verification command exists, tell the user the integrated branch is unverified. Do not claim it breaks nothing.
-6. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask.
+6. Verify that the integration branch contains the merged task branches, and that the main checkout is still on its original branch and clean. If the main checkout changed or is dirty, stop and report before any cleanup. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask.
 
 ## 7. Clean up finished worktrees
 
