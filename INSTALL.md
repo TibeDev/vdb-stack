@@ -146,10 +146,12 @@ To keep the clone as the single source of truth, symlink instead of copying:
 ```bash
 mkdir -p ~/.claude/skills
 ln -s ~/src/vdb-stack/skills/full-dev ~/.claude/skills/full-dev
+ln -s ~/src/vdb-stack/skills/brainstorm ~/.claude/skills/brainstorm
 ln -s ~/src/vdb-stack/skills/build-and-stop ~/.claude/skills/build-and-stop
 ln -s ~/src/vdb-stack/skills/bug-triage ~/.claude/skills/bug-triage
 ln -s ~/src/vdb-stack/skills/plan ~/.claude/skills/plan
 ln -s ~/src/vdb-stack/skills/ship ~/.claude/skills/ship
+ln -s ~/src/vdb-stack/skills/smooth-brain ~/.claude/skills/smooth-brain
 ln -s ~/src/vdb-stack/skills/finish-branch ~/.claude/skills/finish-branch
 ln -s ~/src/vdb-stack/skills/github-release ~/.claude/skills/github-release
 ln -s ~/src/vdb-stack/skills/readme ~/.claude/skills/readme

@@ -35,6 +35,8 @@ Small fix on a clean development branch: create `fix/<slug>` before editing. Dir
 
 Multiple small tasks: create `task/<slug>` from a clean development branch. If the tree is dirty or the current branch is not a development branch, ask before branching. Make one commit per logical item. Self-review the full diff once at the end. If the batch grows past the small limits, stop and suggest `plan`.
 
+Multi-task worktrees come from `plan`: each task has its own branch and linked worktree, and only the worktree-aware `finish-branch` flow merges or removes them.
+
 ## Startup
 
 1. Ultracave is the configured default and the caveman plugin re-asserts it. Do not re-check it or reload its skill. If a message starts with the mode off, invoke `/ultracave` once.
@@ -42,7 +44,7 @@ Multiple small tasks: create `task/<slug>` from a clean development branch. If t
 3. Ponytail is already injected. Do not load its skill.
 4. For a bug or a failed fix, load `bug-triage` before editing.
 5. For a big feature, load `plan` and stop implementation.
-6. For commit, push, merge, release, or a finished task, load `ship`.
+6. For commit, push, merge, release, or a finished task, load `ship`. Feature branches in linked worktrees finish through the same worktree-aware `finish-branch` flow.
 7. Route UI work:
    - UI check: load `ui-check`. It verifies the UI is not broken and warns before opening the app or browser.
    - Read `DESIGN_SYSTEM.md` when the project has one and reuse its tokens and components.

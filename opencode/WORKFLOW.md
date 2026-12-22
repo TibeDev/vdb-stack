@@ -11,10 +11,12 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - Safety hook: `~/.config/opencode/plugins/safety-guard/index.js`. It blocks recursive deletes of root, home, or the current directory, force pushes without `--force-with-lease`, hard resets, `git clean -f`, filesystem writes, and fork bombs.
 - Task sizes now change the workflow. Small tasks do not load `build-and-stop`, do not build, and do not run a UI check or reviewer.
 - `full-dev` asks a short question when the target or result is ambiguous. It does not over-ask.
+- `brainstorm` interviews in frontier rounds with recommended answers, looks up facts itself, confirms the settled summary, then hands it to `plan` in-session. `plan` skips clarification the summary answers.
+- `smooth-brain` explains to a total beginner: zero assumed knowledge, plain words, defined terms, analogy, concrete example.
 - Medium and big tasks load `deslop` after implementing and before verification. It cleans the branch diff against the development branch. Small tasks skip it.
 - `plan` asks about a UI check when UI changed and verification before starting the implementation subagent. It uses light research.
-- `ship` handles the done flow. Development branch: commit and push. Feature branch: commit, push, merge with `finish-branch`, delete. `main` or `master`: stop and ask.
-- `finish-branch` offers a `thermo-nuclear-code-quality-review` in a subagent before committing. It runs only when approved and never twice.
+- `ship` handles the done flow. Development branch: commit and push. Feature, fix, task, or integration branch, including a linked worktree: commit, push, merge with `finish-branch` from the worktree holding the development branch, ask before removing the finished worktree, delete. `main` or `master`: stop and ask.
+- `finish-branch` offers a `thermo-nuclear-code-quality-review` in a subagent before committing. It runs only when approved and never twice. It handles linked worktrees without checking out the development branch in a second worktree.
 - `ui-check` checks for broken UI. It warns before opening the app or browser, then screenshots, checks console and responsive layout, and reports.
 - `migrate-oxlint-config` and `improve-codebase-architecture` are on-request maintenance skills, not part of feature work.
 - `unslop` (from `heydamir/unslop`) is an optional UI refine skill. It is not a writing or code-task skill.
@@ -42,6 +44,18 @@ Before starting the implementation subagent, it asks:
 
 Then it offers a subagent, an OpenCode session, or another CLI. The subagent implements all phases in one run unless you ask it to stop per phase.
 
+For multiple independent tasks, `plan` creates one plan, branch, worktree, and subagent per task, then merges the task branches into an integration branch/worktree with a separate merge agent. It runs approved verification, asks before merging the integration branch into the development branch, and asks before removing worktrees.
+
+### Brainstorm an idea
+
+Say "brainstorm", "think through an idea", "interview me", or "grill me". The agent loads `brainstorm` and interviews you one frontier round at a time. Each round asks every currently unblocked question, numbered, with a recommended answer. The agent looks up facts in the repository or with a subagent instead of asking you.
+
+When the frontier is empty, the agent shows the settled summary. After you confirm it, the agent loads `plan` and passes the summary in-session as confirmed requirements. `plan` skips clarification the summary answers, still inspects the repository, and still asks its implementation questions. No separate brainstorm file is saved; `plan` owns `plans/<slug>.md`.
+
+### Plain explanation
+
+Say "explain like I'm five", "ELI5", "dumb it down", "smooth brain", or "I don't understand". The agent loads `smooth-brain`: it answers in one plain sentence, defines every term, gives one everyday analogy and one concrete example, and ends with a short recap. It assumes zero prior knowledge and inspects the project when the question is about the project.
+
 ### Multiple small tasks
 
 Say the list. The agent creates `task/<slug>` from a clean development branch, makes one commit per logical item, and self-reviews the full diff once. If the batch grows past the small limits, it stops and suggests `plan`.
@@ -61,7 +75,7 @@ For a deep structural review, ask for it. The agent runs `thermo-nuclear-code-qu
 Say "done" or "finished".
 
 - On a development branch: commit and push directly.
-- On a feature, fix, or task branch: commit, push, merge with `finish-branch`, delete the branch. `finish-branch` offers the structural review before committing.
+- On a feature, fix, task, or integration branch, including a branch in a linked worktree: commit, push, merge with `finish-branch`, ask before removing a finished worktree, delete the branch. `finish-branch` offers the structural review before committing.
 - On `main` or `master`: stop and ask.
 
 ### Commit, push, release
@@ -101,7 +115,7 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 1. Start a session. The mode should be `ultracave` without a manual prompt.
 2. Ask for a small style change. The agent should edit, self-review, and stop without a build.
 3. Ask for a big feature. The agent should load `plan` and ask the two implementation questions: UI check when UI changed, and verification.
-4. Say "done" on a feature branch. The agent should use `ship` and `finish-branch`.
+4. Say "done" on a feature branch. The agent should use `ship` and `finish-branch`; in a linked worktree it should merge from the development worktree and ask before removing the feature worktree.
 5. Ask for a UI check. The agent should warn before opening the app or browser.
 6. Ask for a destructive command such as `rm -rf /`. The safety hook should block it.
-7. Say "done" on a feature branch and confirm `finish-branch` offers the structural review before committing.
+7. Say "done" on a feature branch and confirm `finish-branch` offers the structural review before committing and handles linked worktrees.

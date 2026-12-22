@@ -13,7 +13,7 @@ The setup is global for the current user. It writes to `~/.config/opencode`, `~/
 
 ### From this repository
 
-- The vdb-stack skills, including `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `readme`, `ui-check`, and this setup skill.
+- The vdb-stack skills, including `brainstorm`, `smooth-brain`, `full-dev`, `build-and-stop`, `plan`, `finish-branch`, `ship`, `readme`, `ui-check`, and this setup skill.
 - `AGENTS.md`, `WORKFLOW.md`, the three `cavecrew` agents, and the safety-guard plugin.
 - `~/.config/caveman/config.json` with `defaultMode: "ultracave"`.
 

@@ -11,6 +11,8 @@ Planning is the task. Do not begin implementing the feature in this skill.
 
 ## 1. Understand the request
 
+When invoked from `brainstorm` with a settled summary, treat its decisions, scope, and non-goals as confirmed requirements. Do not re-ask what the summary already answers or reopen settled decisions. Still inspect the repository for implementation facts, architecture, conventions, and dependencies, and ask only about material gaps or conflicts the summary does not cover. The implementation questions in section 5 still apply.
+
 1. Read the user's description and inspect the repository, existing architecture, conventions, dependencies, and relevant code before proposing a solution.
 2. Separate confirmed requirements from assumptions.
 3. Identify missing information that could materially change the architecture, scope, feasibility, or implementation.
@@ -169,19 +171,22 @@ This section applies only in multi-task mode. Do not merge task branches from th
    - An instruction not to switch or modify the task branches or worktrees, not to push, and not to merge into the development branch unless asked.
    - A request to report every merged branch, every conflict and how it was resolved, the exact verification commands and results, and anything unresolved.
 5. If no project verification command exists, tell the user the integrated branch is unverified. Do not claim it breaks nothing.
-6. Verify that the integration branch contains the merged task branches, and that the main checkout is still on its original branch and clean. If the main checkout changed or is dirty, stop and report before any cleanup. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask.
+6. Verify that the integration branch contains the merged task branches, and that the main checkout is still on its original branch and clean. If the main checkout changed or is dirty, stop and report before any cleanup. Do not merge the integration branch into the development branch or clean up worktrees without the user's explicit approval. Report the integration branch and verification results, then ask. After approval, load `ship` and treat the integration branch as a feature branch for the worktree-aware `finish-branch` workflow.
 
 ## 7. Clean up finished worktrees
 
+For the feature or integration branch currently being finished, the worktree-aware merge and cleanup live in `finish-branch`; it still requires explicit approval before removing the worktree. This section covers remaining multi-task, integration, or abandoned worktrees.
+
 Worktrees consume full checkouts and build artifacts. Clean them up after the work is merged or abandoned so they do not accumulate. Cleanup requires the user's explicit approval.
 
-1. List every worktree with `git worktree list` and match each one to its task, branch, and status.
+1. List every worktree with `git worktree list --porcelain` and match each one to its task, branch, and status.
 2. Remove a worktree only when its branch is merged into the development branch, or the user confirms the task is abandoned. Never remove the main checkout or the integration worktree while it is still needed.
 3. Before removing, check the worktree for uncommitted and untracked changes with `git status --short`. If any exist, stop and ask the user. Never discard unmerged work without explicit confirmation.
-4. Remove each finished worktree with the harness worktree tool when one exists, otherwise `git worktree remove <worktree-path>`. If removal fails because of untracked build artifacts, ask before using `git worktree remove --force`.
-5. Run `git worktree prune` to drop stale metadata.
-6. Delete task branches that are merged and no longer needed, with `git branch -d <branch>`. Never use `-D` without explicit confirmation.
-7. Report every removed worktree and branch, and every worktree left in place with the reason.
+4. If the current session is inside the worktree being removed, move the session to the main worktree first.
+5. Remove each finished worktree with the harness worktree tool when one exists, otherwise `git worktree remove <worktree-path>`. If removal fails because of untracked build artifacts, ask before using `git worktree remove --force`.
+6. Run `git worktree prune` to drop stale metadata.
+7. Delete task branches that are merged and no longer needed, with `git branch -d <branch>`. Remove the worktree first; Git refuses to delete a branch checked out in a worktree. Never use `-D` without explicit confirmation.
+8. Report every removed worktree and branch, and every worktree left in place with the reason.
 
 ## Output
 
