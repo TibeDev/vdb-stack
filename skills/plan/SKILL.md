@@ -77,12 +77,12 @@ In multi-task mode, write one plan per task. Each plan covers only its task, and
 
 After the plan or plans are saved, ask these questions through the agent's structured question UI. Ask once for the batch; if a task needs a different answer, record it per task. Ask them before the implementation choice, so the implementation prompt can include the answers.
 
-1. Ask only when at least one task changes UI: do you want a UI bug check after implementation? State that the check opens the app or browser and may take focus. Recommend yes only when the user wants visual verification.
+1. Ask only when at least one task changes UI: do you want a UI bug check after implementation? State that the check starts the dev server and runs a headless browser with no visible window or focus change. Recommend yes only when the user wants visual verification.
 2. Do you want the agent to run a build or typecheck after implementation? Recommend yes.
 
 Do not ask the UI question when no task changes UI. Do not start a UI check without confirmation.
 
-Build or typecheck means the project verification command. A project may include a static UI lint in that command, such as `npm run check:ui` in vdb-ide. That lint scans source files and does not open the app or browser. It is not the visual UI check. The UI question controls the visual check only.
+Build or typecheck means the project verification command. A project may include a static UI lint in that command, such as `npm run check:ui` in vdb-ide. That lint scans source files and does not start a dev server or headless browser. It is not the visual UI check. The UI question controls the visual check only.
 
 Then ask whether the user wants another agent to implement it. Use the agent's structured question/prompt UI, not an ordinary conversational question when a popup is available.
 
@@ -128,7 +128,7 @@ If the user chooses a subagent:
    - An instruction to work only on the created branch, not to switch, merge, or push unless asked.
    - Multi-task isolation: work only inside the assigned worktree and task scope. Other tasks run in parallel. Do not edit another task's files, worktree, branch, or plan. If the task needs a shared file or conflicts with another task, stop and report the conflict instead of editing across scopes.
    - An instruction to verify with the project build, typecheck, or test command when the user approved it, and report the commands and results.
-   - An instruction to warn the user before opening the app or browser when a UI check was approved.
+   - An instruction to warn the user before starting the dev server or headless browser when a UI check was approved.
    - A request to report what landed, any deviation from the plan, the verification results, and what remains.
 5. Do not implement the feature in the planning session as a substitute for the subagent.
 6. If the harness runs subagents in the background, report each subagent's label, session, branch, and worktree, then continue only with non-overlapping work or end the turn. Do not poll or wait for completion.
@@ -150,7 +150,7 @@ If the user chooses a CLI instead:
 10. If no graphical terminal is available, stop and provide the exact interactive command per task for the user to run in the repository root or task worktree root.
 11. The implementation prompt must tell the new agent to read and follow the `full-dev` skill before changing anything. It must explicitly require `/ultracave`, `ponytail` at maximum capability, and the `build-and-stop` workflow through `full-dev`.
 12. Include the user's answers about UI check and verification, including any per-task override.
-13. Tell the implementation agent to implement all phases in that task's saved plan, on that task's newly created feature branch and worktree. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. In multi-task mode, tell it other tasks run in parallel, to stay inside its worktree and task scope, and to stop and report a conflict instead of editing another task's files. It must warn the user before opening the app or browser when a UI check was approved. Also give it the explicit working directory rules from the subagent prompt: use the worktree's absolute path for every file operation and shell command, verify the worktree branch and clean status before changing anything, and never run git or edit files in the main checkout.
+13. Tell the implementation agent to implement all phases in that task's saved plan, on that task's newly created feature branch and worktree. It treats the saved plan as the specification, inspects the repository, follows existing conventions, and asks about material conflicts between the plan and the current codebase. In multi-task mode, tell it other tasks run in parallel, to stay inside its worktree and task scope, and to stop and report a conflict instead of editing another task's files. It must warn the user before starting the dev server or headless browser when a UI check was approved. Also give it the explicit working directory rules from the subagent prompt: use the worktree's absolute path for every file operation and shell command, verify the worktree branch and clean status before changing anything, and never run git or edit files in the main checkout.
 14. Do not implement the feature in the planning session as a substitute for the separate agent.
 15. If the selected CLI cannot be launched in an interactive terminal from the available environment, report the exact limitation and provide the command per task for the user to run. Do not claim a session was started unless it was actually launched.
 

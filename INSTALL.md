@@ -450,7 +450,7 @@ The workflows in this repository call other skills. Install them before using th
 | `full-dev` | `ponytail` | Add `@dietrichgebert/ponytail` to the OpenCode plugin array. |
 | `build-and-stop` | `deslop` | `npx skills add https://github.com/cursor/plugins --skill deslop -g` |
 | `finish-branch` | `thermo-nuclear-code-quality-review` | `npx skills add https://github.com/cursor/plugins --skill thermo-nuclear-code-quality-review -g`. Optional. Offered in a subagent before commit; never automatic. |
-| `ui-check` | Browser tool or Playwright | Optional. Without one, `ui-check` offers a code and layout review. |
+| `ui-check` | Headless browser tool or Playwright (headless Chromium) | Optional. Without one, `ui-check` offers a code and layout review. |
 | `ship`, `finish-branch` | `caveman-commit` | Comes with the caveman install. Verify `/caveman-commit` is available. |
 | Optional maintenance | `migrate-oxlint-config` | `npx skills add https://github.com/cloudflare/oxlint-config --skill migrate-oxlint-config -g`. JS/TS only. |
 | Optional maintenance | `improve-codebase-architecture` | `npx skills add mattpocock/skills --skill improve-codebase-architecture -g`. Also install `codebase-design`, `grilling`, and `domain-modeling` from the same source. |

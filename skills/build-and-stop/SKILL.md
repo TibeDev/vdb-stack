@@ -22,7 +22,7 @@ This skill owns the implementation and review sequence for medium and big tasks.
 - Small task: edit, self-review the diff, stop. No deslop, build, UI check, or reviewer.
 - Medium task: deslop, build or typecheck once, self-review the diff, stop.
 - Big task: deslop, then `plan` decides the UI check and verification. The structural review stays at `finish-branch`.
-- A UI check always warns the user before opening the app or browser. Do not start it without confirmation.
+- A UI check always runs headless with no visible window and warns the user before starting the dev server or headless browser. Do not start it without confirmation.
 
 ## Triggers
 

@@ -18,7 +18,7 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - `plan` asks about a UI check when UI changed and verification before starting the implementation subagent. It uses light research.
 - `ship` handles the done flow. Development branch: commit and push. Feature, fix, task, or integration branch, including a linked worktree: commit, push, merge with `finish-branch` from the worktree holding the development branch, ask before removing the finished worktree, delete. `main` or `master`: stop and ask.
 - `finish-branch` offers a `thermo-nuclear-code-quality-review` in a subagent before committing. It runs only when approved and never twice. It handles linked worktrees without checking out the development branch in a second worktree.
-- `ui-check` checks for broken UI. It warns before opening the app or browser, then screenshots, checks console and responsive layout, and reports.
+- `ui-check` checks for broken UI in a headless browser. It warns before starting the dev server or headless browser, then screenshots, checks console and responsive layout, and reports.
 - `migrate-oxlint-config` and `improve-codebase-architecture` are on-request maintenance skills, not part of feature work.
 - `unslop` (from `heydamir/unslop`) is an optional UI refine skill. It is not a writing or code-task skill.
 
@@ -40,7 +40,7 @@ Say what you want. The agent loads `plan`, inspects the repository, does light r
 
 Before starting the implementation subagent, it asks:
 
-1. UI bug check, only when UI changed? It warns that this opens the app or browser.
+1. UI bug check, only when UI changed? It warns that this starts the dev server and a headless browser with no visible window.
 2. Build or typecheck after implementation?
 
 Then it offers a subagent, an OpenCode session, or another CLI. The subagent implements all phases in one run unless you ask it to stop per phase.
@@ -91,7 +91,7 @@ Say "commit", "push", or "release". `ship` shows the diff, stages only task file
 
 ### UI check
 
-Say "check the UI" or name the screen. The agent loads `ui-check`, says what will open, and waits. After confirmation it starts the app, screenshots the changed screens at desktop and mobile widths, checks console errors and layout, stops the server, and reports. It does not fix unrelated issues.
+Say "check the UI" or name the screen. The agent loads `ui-check`, says which dev server and headless browser commands will start with no visible window, and waits. After confirmation it starts them, screenshots the changed screens at desktop and mobile widths, checks console errors and layout, stops the server, and reports. It does not fix unrelated issues.
 
 ### Lint preset migration
 
@@ -124,7 +124,7 @@ Say "research". The agent writes `research/<topic>.md` with sources and gives a 
 2. Ask for a small style change. The agent should edit, self-review, and stop without a build.
 3. Ask for a big feature. The agent should load `plan` and ask the two implementation questions: UI check when UI changed, and verification.
 4. Say "done" on a feature branch. The agent should use `ship` and `finish-branch`; in a linked worktree it should merge from the development worktree and ask before removing the feature worktree.
-5. Ask for a UI check. The agent should warn before opening the app or browser.
+5. Ask for a UI check. The agent should warn before starting the dev server or headless browser, and run it headless with no visible window.
 6. Ask for a destructive command such as `rm -rf /`. The safety hook should block it.
 7. Say "done" on a feature branch and confirm `finish-branch` offers a review through `roast` before committing and handles linked worktrees.
 8. Say "review" and confirm `roast` asks target, focus, and depth, then picks one review route.

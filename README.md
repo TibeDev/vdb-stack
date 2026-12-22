@@ -14,7 +14,7 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | [`build-and-stop`](skills/build-and-stop/SKILL.md) | Implementing and reviewing medium and large development work. Verify once when warranted, review once when asked, fix findings, stop. |
 | [`bug-triage`](skills/bug-triage/SKILL.md) | A bug report, a regression, or a fix that still fails. Reproduce, find the root cause, fix once, verify. |
 | [`ship`](skills/ship/SKILL.md) | Completed work that needs a commit, push, merge, or release. Handles development branches, feature branches, and linked worktrees. |
-| [`ui-check`](skills/ui-check/SKILL.md) | A requested UI check. Warn first, start the app, screenshot changed screens, check console and responsive states, report, stop. |
+| [`ui-check`](skills/ui-check/SKILL.md) | A requested headless UI check. Warn first, start the dev server and headless browser, screenshot changed screens, check console and responsive states, report, stop. |
 | [`finish-branch`](skills/finish-branch/SKILL.md) | Committing a feature, fix, task, or integration branch, merging it into `dev`/`develop` from the worktree holding the target branch, asking before removing the finished worktree, pushing, and deleting the branch locally and remotely. Offers an optional structural review before committing. |
 | [`github-release`](skills/github-release/SKILL.md) | Creating and publishing GitHub releases. Inspects the project and its GitHub Actions workflows, creates or validates `RELEASE_GUIDE.md`, asks for the release channel, then prepares, publishes, and verifies the release. |
 | [`readme`](skills/readme/SKILL.md) | Writing or rewriting a repository README. Inspects the repo, asks about optional visuals and sections, then builds a short, screenshot-friendly README from a template. |
@@ -57,7 +57,7 @@ The skills are plain Markdown. Some workflows call companion skills:
 - `build-and-stop` uses `deslop` for medium and big implementation, after the change and before verification.
 - `ship` requires `/caveman-commit` and, when merging, `finish-branch`.
 - `finish-branch` requires `/caveman-commit`. It offers a review through `roast` in a subagent before committing; the review runs only when approved.
-- `ui-check` needs a browser tool or Playwright. Without one, it offers a code and layout review instead.
+- `ui-check` needs a headless browser tool or Playwright (headless Chromium). Without one, it offers a code and layout review instead.
 - `unslop` (from `heydamir/unslop`) and `better-interface` (from `jakubkrehel/skills`) are optional UI skills. Do not load `unslop` for writing tasks or code-task summaries.
 - `vdb-stack-setup` installs every companion above from its upstream source and verifies the result.
 

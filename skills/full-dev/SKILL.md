@@ -46,7 +46,7 @@ Multi-task worktrees come from `plan`: each task has its own branch and linked w
 5. For a big feature, load `plan` and stop implementation.
 6. For commit, push, merge, release, or a finished task, load `ship`. Feature branches in linked worktrees finish through the same worktree-aware `finish-branch` flow.
 7. Route UI work:
-   - UI check: load `ui-check`. It verifies the UI is not broken and warns before opening the app or browser.
+   - UI check: load `ui-check`. It verifies the UI is not broken in a headless browser and warns before starting the dev server or headless browser.
    - Read `DESIGN_SYSTEM.md` when the project has one and reuse its tokens and components.
 
 ## Token discipline

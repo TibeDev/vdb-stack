@@ -107,6 +107,7 @@ Then check the running session:
 - A destructive command such as `rm -rf /` is blocked by the safety guard.
 - `thermo-nuclear-code-quality-review` runs only when requested or approved at `finish-branch`.
 - `improve-codebase-architecture` runs only on request.
+- `ui-check` runs headless with no visible window and warns before starting the dev server or headless browser.
 
 ## Rules
 

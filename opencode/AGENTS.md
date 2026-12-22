@@ -41,7 +41,7 @@ Floor: code, commands, paths, numbers and error strings verbatim; never drop not
 - Done or finished on a feature, fix, task, or integration branch: load `ship`. Commit, push, merge with worktree-aware `finish-branch`, ask before removing a finished worktree, delete the branch.
 - Done or finished on a development branch: commit and push directly. On `main` or `master`: stop and ask.
 - Review request ("review", "code review", "roast my code", "review this diff", "audit this"): load `roast`. Ask what to check, then route: `cavecrew-reviewer` for diff bugs, `thermo-nuclear-code-quality-review` for deep maintainability, `improve-codebase-architecture` for whole codebase, `codebase-design` for interface design. Present findings; fix only approved findings; stop.
-- UI check: load `ui-check`. Tell the user what will open and wait for confirmation before starting the app or browser.
+- UI check: load `ui-check`. Run it headless with no visible window. Tell the user which dev server and browser commands will start and wait for confirmation.
 - Lint preset migration for JS/TS: load `migrate-oxlint-config`. Confirm the target preset first. Not part of feature work.
 - Architecture review of existing code: load `improve-codebase-architecture` on request. Report only; no edits until you pick a candidate.
 - Research request: write findings to `research/<topic>.md` with sources. Keep the chat summary short.
