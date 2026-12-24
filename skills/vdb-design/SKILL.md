@@ -294,21 +294,7 @@ Develop the website around the established visual direction.
 
 Make deliberate decisions about each section. Do not automatically reuse the same layout, component structure or visual treatment throughout the page.
 
-### Step 5: Audit the design
-
-Review the complete website and identify:
-
-- Generic AI design patterns.
-- Unnecessary decorative elements.
-- Repetitive layouts.
-- Weak visual hierarchy.
-- Inconsistent typography.
-- Poor spacing and alignment.
-- Unnecessary containers or cards.
-- Uninspired hero compositions.
-- Interactions that feel generic or unfinished.
-
-Improve these areas without adding complexity for its own sake.
+A separate self-audit is not required. Prioritize delivering a finished product quickly instead of delaying completion for a lengthy review pass. Apply the mandatory design rules while building.
 
 ---
 
