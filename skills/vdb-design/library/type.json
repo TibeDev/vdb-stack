@@ -1,0 +1,895 @@
+{
+ "about": "Font pairing catalogue. One entry is one pairing: display, text and optional mono roles with exact weights, axes, tracking and scale. Pairings with bundle folders ship local woff2 files in assets/fonts. Adapted from the Taste Skill type catalogue (Leonxlnx/taste-skill, MIT).",
+ "overused": [
+  "Inter",
+  "Poppins",
+  "Montserrat",
+  "Space Grotesk",
+  "Playfair Display",
+  "DM Sans",
+  "Manrope",
+  "Outfit",
+  "Nunito Sans",
+  "Lato",
+  "Open Sans",
+  "Roboto",
+  "Raleway",
+  "Lora",
+  "Jost"
+ ],
+ "instead": [
+  "Bricolage Grotesque",
+  "Familjen Grotesk",
+  "Instrument Serif",
+  "Gloock",
+  "Young Serif",
+  "Newsreader",
+  "Archivo",
+  "Hanken Grotesk",
+  "Libre Caslon Display",
+  "Bodoni Moda"
+ ],
+ "pairings": [
+  {
+   "id": "instrument",
+   "class": "neo-grotesk",
+   "kinds": {
+    "tech": 1,
+    "software": 3,
+    "product": 1,
+    "service": 2
+   },
+   "moods": [
+    "precise",
+    "friendly",
+    "calm"
+   ],
+   "display": {
+    "family": "Instrument Sans",
+    "w": [
+     400,
+     600
+    ],
+    "wdth": [
+     75,
+     100
+    ],
+    "tech": 500,
+    "stretch": "96%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1.04,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Instrument Sans",
+    "w": [
+     400,
+     600
+    ],
+    "wdth": [
+     75,
+     100
+    ]
+   },
+   "suits": "design and productivity software, studios, modern agencies",
+   "mono": {
+    "family": "DM Mono",
+    "s": [
+     400,
+     500
+    ]
+   },
+   "place": "plain",
+   "bundle": [
+    "instrument-sans"
+   ]
+  },
+  {
+   "id": "figtree",
+   "class": "geometric",
+   "kinds": {
+    "software": 1,
+    "product": 2,
+    "service": 2
+   },
+   "moods": [
+    "friendly",
+    "calm"
+   ],
+   "display": {
+    "family": "Figtree",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 500,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Figtree",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "friendly shops, studios and services",
+   "place": "plain",
+   "mono": {
+    "family": "DM Mono",
+    "s": [
+     400,
+     500
+    ]
+   },
+   "bundle": [
+    "figtree"
+   ]
+  },
+  {
+   "id": "familjen",
+   "class": "neo-grotesk",
+   "kinds": {
+    "tech": 1,
+    "software": 2,
+    "gaming": 1,
+    "product": 1
+   },
+   "moods": [
+    "technical",
+    "calm"
+   ],
+   "display": {
+    "family": "Familjen Grotesk",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Familjen Grotesk",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "software with an editorial edge, creative tools",
+   "mono": {
+    "family": "IBM Plex Mono",
+    "s": [
+     400,
+     500
+    ]
+   },
+   "place": "plain",
+   "bundle": [
+    "familjen-grotesk"
+   ]
+  },
+  {
+   "id": "public-sans",
+   "class": "neo-grotesk",
+   "kinds": {
+    "service": 2,
+    "software": 2,
+    "product": 1,
+    "tech": 1
+   },
+   "moods": [
+    "trusted",
+    "calm",
+    "plain"
+   ],
+   "display": {
+    "family": "Public Sans",
+    "w": [
+     100,
+     900
+    ],
+    "tech": 500,
+    "stretch": "100%",
+    "tracking": -0.018,
+    "trackingXl": -0.018,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Public Sans",
+    "w": [
+     100,
+     900
+    ]
+   },
+   "suits": "public services, civic, health and practical products: plain and dependable",
+   "place": "plain",
+   "mono": {
+    "family": "JetBrains Mono",
+    "w": [
+     400,
+     500
+    ]
+   },
+   "bundle": [
+    "public-sans"
+   ]
+  },
+  {
+   "id": "geist",
+   "class": "neo-grotesk",
+   "kinds": {
+    "tech": 3,
+    "software": 3,
+    "gaming": 1,
+    "product": 1,
+    "service": 1
+   },
+   "moods": [
+    "precise",
+    "technical",
+    "calm"
+   ],
+   "display": {
+    "family": "Geist",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 500,
+    "stretch": "100%",
+    "tracking": -0.012,
+    "trackingXl": -0.012,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Geist",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "mono": {
+    "family": "Geist Mono",
+    "w": [
+     400,
+     500
+    ]
+   },
+   "suits": "developer tools, AI, infrastructure, fintech: exact, plain and fast",
+   "place": "plain"
+  },
+  {
+   "id": "hanken",
+   "class": "neo-grotesk",
+   "kinds": {
+    "software": 1,
+    "product": 2,
+    "service": 3
+   },
+   "moods": [
+    "calm",
+    "trusted"
+   ],
+   "display": {
+    "family": "Hanken Grotesk",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Hanken Grotesk",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "clinics, law, advice, agencies: friendly and trusted without a trace of tech",
+   "mono": {
+    "family": "DM Mono",
+    "s": [
+     400,
+     500
+    ]
+   },
+   "place": "plain"
+  },
+  {
+   "id": "archivo",
+   "class": "wide",
+   "kinds": {
+    "product": 3,
+    "tech": 1,
+    "gaming": 2,
+    "service": 1,
+    "software": 2
+   },
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "display": {
+    "family": "Archivo",
+    "w": [
+     400,
+     600
+    ],
+    "wdth": [
+     62,
+     125
+    ],
+    "tech": 500,
+    "stretch": "110%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 0.9,
+    "letters": "wdth"
+   },
+   "text": {
+    "family": "Archivo",
+    "w": [
+     400,
+     600
+    ],
+    "wdth": [
+     62,
+     125
+    ]
+   },
+   "suits": "hardware, vehicles, equipment and games: a broad, firm face",
+   "mono": {
+    "family": "Martian Mono",
+    "w": [
+     400,
+     500
+    ]
+   }
+  },
+  {
+   "id": "bricolage",
+   "class": "grotesk-soft",
+   "kinds": {
+    "software": 1,
+    "product": 3,
+    "service": 1,
+    "gaming": 1
+   },
+   "moods": [
+    "friendly",
+    "playful",
+    "warm"
+   ],
+   "display": {
+    "family": "Bricolage Grotesque",
+    "w": [
+     400,
+     600
+    ],
+    "opsz": [
+     12,
+     96
+    ],
+    "wdth": [
+     75,
+     100
+    ],
+    "tech": 400,
+    "stretch": "96%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Figtree",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "consumer products and brands with character, studios, kitchens that sell online",
+   "place": "soft",
+   "mono": {
+    "family": "DM Mono",
+    "s": [
+     400,
+     500
+    ]
+   }
+  },
+  {
+   "id": "gabarito",
+   "class": "geometric",
+   "kinds": {
+    "software": 2,
+    "service": 1,
+    "gaming": 1
+   },
+   "moods": [
+    "friendly",
+    "playful"
+   ],
+   "display": {
+    "family": "Gabarito",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 0.98,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Figtree",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "consumer apps and casual games: round and friendly",
+   "place": "soft",
+   "mono": {
+    "family": "DM Mono",
+    "s": [
+     400,
+     500
+    ]
+   }
+  },
+  {
+   "id": "epilogue",
+   "class": "neo-grotesk",
+   "kinds": {
+    "tech": 2,
+    "software": 2,
+    "gaming": 2,
+    "product": 1
+   },
+   "moods": [
+    "precise",
+    "bold"
+   ],
+   "display": {
+    "family": "Epilogue",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 0.97,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Epilogue",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "platforms, tools and games studios: a sharp, slightly condensed grotesk",
+   "mono": {
+    "family": "JetBrains Mono",
+    "w": [
+     400,
+     500
+    ]
+   }
+  },
+  {
+   "id": "red-hat",
+   "class": "neo-grotesk",
+   "kinds": {
+    "service": 3,
+    "software": 1,
+    "product": 1
+   },
+   "moods": [
+    "trusted",
+    "friendly"
+   ],
+   "display": {
+    "family": "Red Hat Display",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 500,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Red Hat Text",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "trades, finance advice, health and schools: steady and approachable",
+   "mono": {
+    "family": "IBM Plex Mono",
+    "s": [
+     400,
+     500
+    ]
+   },
+   "place": "plain"
+  },
+  {
+   "id": "work-sans",
+   "class": "neo-grotesk",
+   "kinds": {
+    "service": 2,
+    "product": 1
+   },
+   "moods": [
+    "calm",
+    "trusted"
+   ],
+   "display": {
+    "family": "Work Sans",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 500,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Work Sans",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "bike shops, studios, trades: sturdy and plain",
+   "place": "plain"
+  },
+  {
+   "id": "sofia-condensed",
+   "class": "condensed",
+   "kinds": {
+    "software": 3,
+    "tech": 2,
+    "product": 1
+   },
+   "moods": [
+    "technical",
+    "precise",
+    "bold"
+   ],
+   "display": {
+    "family": "Sofia Sans Condensed",
+    "w": [
+     400,
+     800
+    ],
+    "tech": 700,
+    "stretch": "100%",
+    "tracking": -0.01,
+    "trackingXl": -0.015,
+    "scale": 1.1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Sofia Sans",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "mono": {
+    "family": "JetBrains Mono",
+    "w": [
+     400,
+     500
+    ]
+   },
+   "suits": "developer tools, data and infrastructure that want a tall, firm headline with a plain reading face beside it"
+  },
+  {
+   "id": "unbounded",
+   "class": "arcade",
+   "kinds": {
+    "gaming": 2,
+    "software": 2,
+    "product": 1
+   },
+   "moods": [
+    "wide",
+    "bold",
+    "modern"
+   ],
+   "display": {
+    "stretch": "100%",
+    "scale": 0.86,
+    "letters": null,
+    "family": "Unbounded",
+    "w": [
+     400,
+     800
+    ],
+    "fixedWeight": 700,
+    "tracking": -0.02,
+    "trackingXl": -0.03,
+    "tech": 700
+   },
+   "text": {
+    "family": "Onest",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "chat, community and music apps, a heavy extended display: 40 to 120px",
+   "avoid": "under 24px; tracking above 0",
+   "cues": [
+    "community",
+    "music",
+    "festival",
+    "chat"
+   ],
+   "temper": "expressive"
+  },
+  {
+   "id": "newsreader",
+   "class": "serif",
+   "kinds": {
+    "service": 3,
+    "product": 1
+   },
+   "moods": [
+    "trusted",
+    "refined",
+    "calm"
+   ],
+   "display": {
+    "family": "Newsreader",
+    "w": [
+     400,
+     600
+    ],
+    "opsz": [
+     6,
+     72
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.018,
+    "trackingXl": -0.02,
+    "scale": 1.06,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Hanken Grotesk",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "bookshops, guesthouses, advisers, schools: a calm text serif",
+   "place": "serif"
+  },
+  {
+   "id": "instrument-serif",
+   "class": "serif",
+   "kinds": {
+    "product": 3,
+    "service": 2,
+    "software": 2,
+    "tech": 1
+   },
+   "moods": [
+    "refined",
+    "calm",
+    "classic"
+   ],
+   "display": {
+    "family": "Instrument Serif",
+    "s": [],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.012,
+    "trackingXl": -0.016,
+    "scale": 1.12,
+    "letters": null
+   },
+   "text": {
+    "family": "Instrument Sans",
+    "w": [
+     400,
+     600
+    ],
+    "wdth": [
+     75,
+     100
+    ]
+   },
+   "suits": "brands, studios and firms that want a refined, editorial voice"
+  },
+  {
+   "id": "source-serif",
+   "class": "serif",
+   "kinds": {
+    "service": 3
+   },
+   "moods": [
+    "trusted",
+    "classic"
+   ],
+   "display": {
+    "family": "Source Serif 4",
+    "w": [
+     400,
+     600
+    ],
+    "opsz": [
+     8,
+     60
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Libre Franklin",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "law, finance, health, schools, bookshops: sober and readable",
+   "place": "serif"
+  },
+  {
+   "id": "garamond",
+   "class": "serif",
+   "kinds": {
+    "product": 2,
+    "service": 1
+   },
+   "moods": [
+    "classic",
+    "refined",
+    "calm"
+   ],
+   "display": {
+    "family": "EB Garamond",
+    "w": [
+     400,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.012,
+    "trackingXl": -0.018,
+    "scale": 1.12,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Jost",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "wine rooms, bookshops, old guesthouses, patisseries: classical and quiet",
+   "place": "serif"
+  },
+  {
+   "id": "fraunces",
+   "class": "serif",
+   "kinds": {
+    "product": 3,
+    "service": 1
+   },
+   "moods": [
+    "warm",
+    "friendly",
+    "classic"
+   ],
+   "display": {
+    "family": "Fraunces",
+    "w": [
+     400,
+     600
+    ],
+    "opsz": [
+     9,
+     144
+    ],
+    "SOFT": [
+     0,
+     100
+    ],
+    "WONK": [
+     0,
+     1
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "axes": "'SOFT' 30, 'WONK' 0",
+    "tracking": -0.02,
+    "trackingXl": -0.02,
+    "scale": 1,
+    "letters": "wght"
+   },
+   "text": {
+    "family": "Figtree",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "bakeries, roasters, food and homeware brands: a soft, warm serif",
+   "place": "serif"
+  },
+  {
+   "id": "zilla",
+   "class": "slab",
+   "kinds": {
+    "product": 2,
+    "service": 2
+   },
+   "moods": [
+    "warm",
+    "trusted",
+    "bold"
+   ],
+   "display": {
+    "family": "Zilla Slab",
+    "s": [
+     400,
+     500,
+     600
+    ],
+    "tech": 400,
+    "stretch": "100%",
+    "tracking": -0.018,
+    "trackingXl": -0.02,
+    "scale": 1.02,
+    "letters": null
+   },
+   "text": {
+    "family": "Rethink Sans",
+    "w": [
+     400,
+     600
+    ]
+   },
+   "suits": "workshops, bike shops, outfitters and trades: a friendly slab",
+   "place": "serif"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ Agent skills for disciplined AI-assisted software development. The skills use th
 | Skill | Use it when |
 | --- | --- |
 | [`plan`](skills/plan/SKILL.md) | Turning an idea into a researched implementation plan under `plans/`; multi-task mode gives each task its own branch/worktree and merges through an integration worktree. |
-| [`brainstorm`](skills/brainstorm/SKILL.md) | Brainstorming an idea or feature through relentless frontier-round interviews with recommended answers, confirming shared understanding, then handing the settled summary to `plan`. |
+| [`brainstorm`](skills/brainstorm/SKILL.md) | Brainstorming an idea or feature through simple frontier-round question UI prompts with recommended answers, confirming shared understanding, then handing the settled summary to `plan`. |
 | [`smooth-brain`](skills/smooth-brain/SKILL.md) | Explaining something to a total beginner: zero assumed knowledge, plain words, defined terms, one analogy, one concrete example. |
 | [`roast`](skills/roast/SKILL.md) | Reviewing code, a diff, a branch, a PR, a module interface, or the codebase architecture. Asks target, focus, and depth, then routes to the right review skill. |
 | [`full-dev`](skills/full-dev/SKILL.md) | Any feature, fix, refactor, debugging, configuration, or implementation task. Parent skill that activates the rest of the workflow. |
@@ -49,6 +49,16 @@ OpenCode users can install the full workflow, including `AGENTS.md`, `WORKFLOW.m
 
 The CLI symlinks skills by default and detects installed agents when `-a` is omitted. See [INSTALL.md](INSTALL.md) for manual installation, per-agent paths, companion skills, and verification.
 
+## Origins and credits
+
+Several skills in vdb-stack were inspired by other open agent skill projects:
+
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto): engineering workflow and skill structure ideas.
+- [Matt Pocock's skills](https://github.com/mattpocock/skills): interview, architecture review, domain modeling and codebase design ideas. For example, `brainstorm` adapts the `grilling` procedure.
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill): frontend art direction, design review and typography ideas, including the font pairing and token approach in `vdb-design`.
+
+Thanks to pstack, Matt Pocock and Taste Skill for the inspiration. The skills here are independently maintained adaptations, not official releases of those projects.
+
 ## Requirements
 
 The skills are plain Markdown. Some workflows call companion skills:
@@ -81,7 +91,11 @@ skills/
 ├── ship/SKILL.md
 ├── smooth-brain/SKILL.md
 ├── ui-check/SKILL.md
-├── vdb-design/SKILL.md
+├── vdb-design/
+│   ├── SKILL.md
+│   ├── assets/fonts/       # bundled OFL fonts: woff2, font.css, OFL.txt
+│   ├── library/type.json   # type pairing catalogue
+│   └── scripts/fonts.mjs   # deal, list and emit font links + tokens
 └── vdb-stack-setup/
     ├── SKILL.md
     └── setup.sh

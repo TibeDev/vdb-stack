@@ -7,284 +7,389 @@ description: Create, review and improve distinctive, professionally art-directed
 
 ## Purpose
 
-Create websites and interfaces that feel intentionally designed by an experienced designer, not assembled from generic AI templates.
+Create professionally art-directed, visually distinctive websites with a clear and intentional design identity.
 
-Every project should have:
+Every website should feel designed specifically for its project, brand, audience and content. Avoid generic AI-generated design patterns, predictable layouts and unnecessary decorative elements.
 
-- A distinctive visual identity.
-- Intentional layout and composition.
-- Strong typography and visual hierarchy.
-- A coherent, brand-appropriate color palette.
-- High-quality imagery and visual treatments.
-- Meaningful interactions and feedback.
-- Consistent attention to detail.
+The goal is not to make every website unconventional. The goal is to make deliberate design decisions instead of automatically relying on familiar patterns.
 
-Design decisions must be driven by the project's purpose, audience, content and brand identity.
+---
 
-# 1. Strict design restrictions
+## 1. Strict design prohibitions
 
-The following restrictions are mandatory. They are not suggestions.
-
-Do not use alternative versions of prohibited patterns to achieve the same visual effect.
+The following rules are mandatory. Do not ignore or work around them.
 
 ### 1.1 Decorative labels and metadata
 
 Never use:
 
-- Eyebrows or introductory micro-labels above headings.
-- Uppercase section labels such as "ABOUT US" or "OUR SERVICES".
-- Decorative pills, badges, tags or category labels.
-- Repeated metadata tags.
-- Unnecessary metadata surrounding hero headings.
-- Decorative information strips underneath hero sections.
+- Eyebrow text or micro-labels above headings.
+- Uppercase section labels used purely for decoration.
+- Decorative pills, badges or tags.
+- Repeated metadata tags that add no meaningful information.
+- Unnecessary metadata around hero headings.
+- Decorative information strips that serve no real purpose.
 
-Establish hierarchy through typography, spacing and composition.
+Use labels and metadata only when they communicate genuinely useful information.
 
-### 1.2 Decorative elements
+### 1.2 Unnecessary decorative elements
 
 Never use:
 
 - Pulsing dots or fake live indicators.
 - Decorative status indicators.
-- Scrolling banners or marquees.
-- Unnecessary section numbering such as 01, 02 and 03.
-- Decorative hero statistics.
+- Scrolling banners or marquees used purely for decoration.
+- Unnecessary section numbering.
+- Decorative statistics in hero sections.
 - Em dashes in website copy.
-- Decorative image captions or unnecessary subtitles.
-- Small explanatory text added purely to fill empty space.
+- Decorative captions or subtitles that add no meaningful information.
+- Filler text that simply explains what the user can already understand visually.
+
+Every element should have a clear purpose.
 
 ### 1.3 Generic component patterns
 
-Avoid:
+Avoid automatically using:
 
-- Status cards and notification-style containers used as ordinary content.
-- Containers created solely to display small pieces of information.
-- Decorative colored accent lines on the sides of cards or containers.
+- Status or notification cards to display ordinary content.
+- Containers around small pieces of information that do not need them.
+- Colored accent lines on cards or containers.
 - Excessive cards, boxes and nested containers.
-- Repetitive grids where the content would benefit from a more natural composition.
+- Repetitive grids when the content would benefit from a more natural composition.
 
-Information should be integrated naturally into the page layout.
+Cards, containers and grids are not prohibited. They are useful when they improve organization, readability, navigation or visual composition.
 
-### 1.4 Generic visual aesthetics
+Do not reject familiar design patterns simply because they are familiar. Use them when they are the right solution.
+
+### 1.4 Generic aesthetics
 
 Never automatically default to:
 
-- Blue and purple SaaS color palettes.
-- White backgrounds with generic grey cards and blue accents.
-- Purple or blue gradients without a brand-specific reason.
+- Blue or purple SaaS-style color palettes.
+- Generic white backgrounds with grey cards and blue accents.
+- Purple or blue gradients without a genuine brand reason.
+- Orange accents simply because they are a popular design trend.
 - Generic rounded-card layouts.
-- Neo-brutalism when asked to create something creative or fun.
-- Thick black borders, excessive shadows and harsh contrast as default styling.
-- Decorative italic serif words inside otherwise sans-serif hero headings.
+- Neo-brutalism when the requested direction is creative, playful or fun.
+- Thick black borders, excessive shadows or harsh contrast as default styling.
 
-Choose typography, colors and visual treatments based on the actual project.
+Color choices must come from the project's identity and visual direction.
 
-Do not use contrasting typography purely to make a design appear sophisticated or premium.
+Orange is perfectly acceptable when it genuinely suits the brand. The same applies to every other color.
 
-# 2. Design principles
+### 1.5 Strict heading typography
 
-Avoiding generic patterns is only the starting point. The objective is to create genuinely good design.
+Never highlight individual words within a heading using a contrasting typographic treatment.
 
-### Visual identity
+All words within a heading must share the same typographic treatment.
 
-- Develop a visual direction specific to the brand and industry.
-- Use a deliberate and cohesive color palette.
-- Select typography based on character, readability and brand identity.
-- Create visual hierarchy through scale, weight, spacing and composition.
-- Use imagery that contributes to the overall creative direction.
-- Avoid predictable layouts and repetitive component structures.
+Do not use:
 
-### Composition
+- Selective italics within headings.
+- Serif words inside otherwise sans-serif headings.
+- Different font families for individual words.
+- Contrasting colors or gradients on individual words.
+- Accent-colored final words.
+- Combinations of bold and italic styling to emphasize selected words.
+- Decorative underlines, outlines or other text effects.
+- Cursive, handwritten or oversized accent words.
 
-- Let content determine the layout.
-- Use whitespace intentionally.
-- Create visual interest through composition rather than decorative UI.
-- Balance typography, imagery and negative space.
-- Introduce variation where it improves the experience.
-- Avoid unnecessary containers and visual clutter.
+Do not recreate these effects using spans, nested elements or CSS pseudo-elements.
 
-### Design restraint
+Create heading hierarchy through font size, weight, line height, letter spacing, alignment and overall composition.
 
-Before adding an element, consider:
+### 1.6 Typography and font selection
 
-- Does it serve a real purpose?
-- Does it improve the user experience?
-- Does it contribute to the visual identity?
-- Is it necessary?
-- Is it being used simply because AI-generated websites commonly use it?
+Do not automatically default to familiar, overused fonts such as Inter, Roboto, Arial, Open Sans, Poppins, Montserrat, Space Grotesk, Playfair Display, DM Sans, Manrope, Outfit, Lora or Jost. These fonts are not prohibited, but choose them because they fit the project, not out of habit. Prefer distinctive alternatives such as Bricolage Grotesque, Familjen Grotesk, Instrument Serif, Newsreader, Archivo, Hanken Grotesk, Libre Caslon Display or Bodoni Moda when they fit.
 
-If an element has no meaningful purpose, remove it.
+Treat typography as part of the creative direction. Choose a pairing with separate display, text and optional mono roles. Use the **Fontpool MCP** when available to explore faces outside the catalogue, and verify that the chosen families and required weights exist. Do not choose unusual fonts simply to be different. The result must remain readable and consistent.
 
-# 3. Design research
+#### Pairing catalogue
 
-Use professional design references to inform creative direction.
+`library/type.json` is the single source of type families, axes, weights, tracking and scale. Pairings are chosen by page kind (`software`, `tech`, `gaming`, `product`, `service`, `place`), brief and mood. Serif and slab pairings are used only when the client asks for a classic or editorial look (`--serif`). Expressive display faces are used only on request (`--expressive`).
 
-Reference websites:
+List pairings for a page kind:
 
-1. https://www.awwwards.com/
-2. https://www.siteinspire.com/
-3. https://www.recent.design/
-4. https://land-book.com/
-5. https://onepagelove.com/
-6. https://www.lapa.ninja/
+```sh
+node "<skill>/scripts/fonts.mjs" list --page <kind>
+```
 
-Study relevant examples and pay attention to:
+Deal up to three pairings for the brief:
 
-- Layout and composition.
-- Typography and hierarchy.
-- Color palettes.
-- Image selection and treatments.
-- Navigation and interactions.
-- Spacing and proportions.
-- Creative direction and brand identity.
+```sh
+node "<skill>/scripts/fonts.mjs" deal --page <kind> --brief "<trade, audience, mood>"
+```
 
-Do not blindly copy reference websites. Extract useful design principles and adapt them to the project.
+Take the first pairing. Use the next only when the first clashes with the brand, photography or words.
 
-# 4. Design process
+Print the Google Fonts stylesheet link and `:root` tokens:
 
-Follow this process when creating or significantly improving a website.
+```sh
+node "<skill>/scripts/fonts.mjs" css --page <kind> --type <id>
+```
 
-### Step 1. Understand the project
+The link loads every family, axis and weight in one request with `display=swap`.
 
-Establish:
+For a bundled offline pairing, copy `latin.woff2`, `font.css` and `OFL.txt` into the project:
 
-- Website purpose.
-- Target audience.
-- Industry.
-- Brand identity.
-- Content requirements.
-- Desired visual character.
+```sh
+node "<skill>/scripts/fonts.mjs" css --page <kind> --type <id> --out ./assets
+```
 
-Do not begin with a predetermined template or aesthetic.
+Link each local `fonts/<slug>/font.css` instead of the Google Fonts stylesheet, and keep `OFL.txt` beside every bundled font folder. Bundled pairings use Figtree, Instrument Sans, Public Sans and Familjen Grotesk.
 
-### Step 2. Establish visual direction
+#### Type tokens and usage
 
-Determine:
+Keep the generated tokens unchanged:
+
+- `--font-display`, `--font-text`, `--font-mono`
+- `--display-weight`, `--display-tracking`, `--display-tracking-xl`
+- `--display-stretch`, `--display-axes`, `--ly-scale`
+- `--display-class`, `--display-case`, `--display-grid`
+- `--text-weight: 400`, `--label-weight: 500`
+
+Apply them consistently:
+
+- Headlines use `--font-display` at `--display-weight`. Reading text uses `--font-text` at 400. Buttons, menu labels and card titles use 500.
+- Never fake bold or italic. Use only loaded weights and real faces.
+- Mono appears only on software, tech and gaming pages, or when the page shows app or code content. Never add mono to a place page.
+- Keep tracking subtle: tighter by default, zero or slightly open for capitals. Do not tighten expressive faces past -0.045em or normal faces past -0.02em.
+- Use at most two expressive display treatments on a page. Headings keep one family, one weight and one color; never mix families, colored accents or italic words inside a heading.
+- Check the chosen fonts at 320px and high zoom. Test accents, long words and translated labels. Fix width, spacing and breaks instead of shrinking type.
+
+---
+
+## 2. Design principles
+
+### 2.1 Visual identity
+
+Every website needs a recognizable visual identity.
+
+Establish a clear direction based on:
+
+- Brand personality.
+- Industry and audience.
+- Project purpose.
+- Content and messaging.
+- Desired atmosphere.
+- Visual references and inspiration.
+
+Do not build a generic website and attempt to give it personality through colors and decorative elements afterward.
+
+The visual identity should influence typography, layout, spacing, imagery, colors, interactions and overall composition from the beginning.
+
+### 2.2 Hero section creativity
+
+The hero is the first major impression of the website. Do not automatically fall back on the familiar layout of text on the left and an icon, illustration or graphic on the right.
+
+That layout is still valid when it suits the project, but actively consider other creative directions before settling on it.
+
+Explore different hero compositions where appropriate, such as:
+
+- Large, expressive typography with minimal supporting elements.
+- Full-width imagery or video.
+- Asymmetrical compositions.
+- Layered elements and overlapping visuals.
+- Centered or unconventional text placement.
+- Product-focused or image-led compositions.
+- Experimental layouts that reflect the brand's personality.
+
+Do not force unusual layouts just for the sake of variety. The hero should communicate the project's identity immediately, establish its visual direction and make a strong first impression.
+
+The goal is not to avoid familiar hero layouts. It is to stop treating them as the automatic starting point.
+
+### 2.3 Composition and layout diversity
+
+Do not automatically use the same grid-based layout for every section.
+
+Choose layouts based on the content and the story the website needs to communicate.
+
+Consider different compositions, including:
+
+- Asymmetrical and editorial layouts.
+- Horizontal and full-width sections.
+- Split-screen compositions.
+- Layered and overlapping elements.
+- Structured grids where appropriate.
+- Open layouts with generous whitespace.
+- Image-led and typography-led sections.
+
+Do not force layout variation into every section. Repetition can create consistency, and a grid can be the best solution for structured content.
+
+The important thing is to avoid making every section look like the same collection of cards.
+
+### 2.4 Design restraint
+
+Avoid adding elements simply because a section feels empty.
+
+Whitespace is a design tool. Not every area needs a card, icon, illustration, background shape or decorative detail.
+
+Use visual elements intentionally. Make sure they contribute to the hierarchy, atmosphere or communication of the page.
+
+Originality should never come at the expense of usability, readability or navigation.
+
+---
+
+## 3. Design research and inspiration
+
+Use design inspiration platforms to explore different visual directions and discover ideas.
+
+Recommended resources:
+
+- https://www.awwwards.com/
+- https://www.siteinspire.com/
+- https://recent.design/
+- https://land-book.com/
+- https://onepagelove.com/
+- https://www.lapa.ninja/
+
+Research websites that are relevant to the project's industry, audience and desired visual direction.
+
+Look beyond the first obvious examples. Explore different industries and styles to find interesting approaches to typography, composition, imagery, navigation and interaction.
+
+Study design decisions rather than copying entire websites.
+
+Use references to develop an original direction that fits the project.
+
+---
+
+## 4. Design process
+
+Follow a deliberate design process instead of immediately generating a familiar website structure.
+
+### Step 1: Understand the project
+
+Identify:
+
+- What the website is for.
+- Who the intended audience is.
+- What the website needs to communicate.
+- What actions visitors should take.
+- What makes the brand or project distinctive.
+
+### Step 2: Establish the visual direction
+
+Determine the overall design language before building the page.
+
+Consider:
 
 - Typography.
 - Color palette.
+- Visual atmosphere.
 - Layout approach.
-- Image direction.
-- Overall visual language.
+- Imagery and visual assets.
 - Interaction style.
 
-All decisions should work together as one coherent design system.
+The design direction should be coherent rather than a collection of unrelated visual ideas.
 
-### Step 3. Research inspiration
+### Step 3: Research
 
-Find relevant professional references.
+Explore relevant references and possible design approaches.
 
-Study their design decisions and identify opportunities to create something distinctive.
+Look for inspiration in different industries and visual styles. Do not limit research to websites that look similar to the requested project.
 
-### Step 4. Design and build
+### Step 4: Build
 
-Prioritize:
+Develop the website around the established visual direction.
 
-- Strong composition.
-- Clear visual hierarchy.
-- Consistent spacing.
-- Appropriate typography.
-- Meaningful imagery.
-- Responsive layouts.
-- Functional interactions.
+Make deliberate decisions about each section. Do not automatically reuse the same layout, component structure or visual treatment throughout the page.
 
-Do not introduce unnecessary components simply to make a page look more complete.
+### Step 5: Audit the design
 
-### Step 5. Perform a strict design audit
+Review the complete website and identify:
 
-Inspect the entire website before considering it finished.
+- Generic AI design patterns.
+- Unnecessary decorative elements.
+- Repetitive layouts.
+- Weak visual hierarchy.
+- Inconsistent typography.
+- Poor spacing and alignment.
+- Unnecessary containers or cards.
+- Uninspired hero compositions.
+- Interactions that feel generic or unfinished.
 
-Check:
+Improve these areas without adding complexity for its own sake.
 
-- Every hero section.
-- Navigation.
-- All content sections.
-- Cards and grids.
-- Image compositions.
-- Forms and interactive elements.
-- Footer.
-- Mobile and tablet layouts.
+---
 
-Search specifically for every prohibited pattern in this skill.
+## 5. Interaction and animation design
 
-Remove any prohibited elements. Do not reinterpret restrictions or introduce alternative versions of them.
+Interactions and animations are an important part of a website's personality.
 
-# 5. Interaction design
+Do not restrict creative interactions to purely functional purposes.
 
-Interactions should feel deliberate, responsive and consistent.
+When appropriate, use creative interactions to introduce character, atmosphere, movement and delight.
 
-### Immediate feedback
+Possible approaches include:
 
-Interactive elements must communicate their state.
+- Playful and unexpected hover effects.
+- Interactive imagery.
+- Creative transitions between sections.
+- Scroll-based animations.
+- Subtle or expressive movement.
+- Coordinated animations between multiple elements.
+- Creative navigation interactions.
+- Unexpected visual responses to user input.
 
-Examples:
+Do not automatically default to identical fade-in animations or basic hover effects throughout the website.
 
-- Buttons have visible hover, active and pressed states.
-- Buttons respond subtly to interaction.
-- Form submissions communicate success or failure.
-- Inputs provide clear focus feedback.
-- Toggles visibly communicate their current state.
-- Navigation clearly indicates the current selection.
-- Copy actions provide confirmation.
+Interactions can be playful, expressive, experimental or unconventional when they fit the project's identity.
 
-### Animations
+However, they must remain intentional and coherent.
 
-Use animation to improve the experience, not decorate it unnecessarily.
+Ensure that:
 
-Encouraged techniques:
+- Animations do not interfere with usability.
+- Interactions provide appropriate feedback.
+- Performance remains smooth.
+- Important content remains accessible.
+- Motion respects reduced-motion preferences.
+- Navigation and essential actions remain clear.
 
-- Subtle staggered entrance animations.
-- Progressive image loading.
-- Small hover transitions.
-- Smooth navigation transitions.
-- Coordinated loading states.
-- Meaningful micro-interactions.
+Creative freedom is encouraged. Unnecessary complexity is not.
 
-Animation requirements:
+---
 
-- Keep transitions subtle and purposeful.
-- Maintain consistent timing.
-- Avoid unnecessary delays.
-- Do not animate every element.
-- Respect reduced-motion preferences.
-- Never sacrifice usability for animation.
+## 6. Responsive design
 
-# 6. Responsive quality
+Responsive design should adapt the composition to each screen size rather than simply shrinking the desktop layout.
 
-Every design must work across desktop, tablet and mobile.
+Consider how typography, imagery, spacing, navigation and section structure should change across desktop, tablet and mobile.
 
-Check:
+Do not assume that every desktop composition should remain identical on mobile.
 
-- Typography scaling.
-- Layout adaptation.
-- Navigation behavior.
-- Image proportions.
-- Spacing and alignment.
-- Content readability.
-- Interactive element sizing.
-- Overflow and clipping.
+Maintain the visual identity while making appropriate adjustments to ensure that the website remains usable and visually coherent at every viewport size.
 
-Do not simply shrink the desktop layout to fit smaller screens. Adapt the composition to the available space.
+---
 
-# 7. Core principles
+## 7. Core principles
 
-1. Purpose over decoration.
-2. Originality over convention.
-3. Brand identity over trends.
-4. Typography over decorative labels.
-5. Composition over repetitive templates.
-6. Meaningful interactions over unnecessary animations.
-7. Content-driven layouts over generic structures.
-8. Restraint over unnecessary complexity.
-9. Functionality over visual gimmicks.
-10. Consistency over arbitrary design decisions.
+Always prioritize:
 
-# Final objective
+1. **Intentionality:** Every design decision should have a reason.
+2. **Originality:** Avoid relying on generic AI-generated patterns.
+3. **Visual identity:** The website should feel specific to its project.
+4. **Composition:** Use layouts that suit the content instead of defaulting to predictable structures.
+5. **Typography:** Treat typefaces as a fundamental part of the design.
+6. **Creativity:** Allow room for expressive visuals, playful interactions and unexpected ideas.
+7. **Restraint:** Do not add elements without a purpose.
+8. **Usability:** Maintain readability, accessibility and intuitive navigation.
+9. **Consistency:** Make sure all elements belong to the same visual direction.
 
-Build websites that feel thoughtfully art-directed, professionally designed and specific to their purpose.
+---
 
-The result must not resemble a typical AI-generated website template.
+## Final objective
 
-Achieve originality through composition, typography, imagery, color, spacing and meaningful interaction.
+Create websites that feel professionally art-directed, distinctive and intentionally designed.
 
-**All restrictions in this skill are mandatory. Never introduce prohibited patterns, even when they are common in modern website design.**
+Avoid generic AI aesthetics and predictable design decisions, but do not replace them with unnecessary complexity or forced originality.
+
+The explicit prohibitions in this skill must always be followed. Other design preferences should guide decisions without unnecessarily restricting creative freedom.
+
+The final result should balance usability, visual identity, creativity and professional execution.
+
+---
+
+## Credits
+
+Font pairing selection and token structure are adapted from [Taste Skill](https://github.com/Leonxlnx/taste-skill) (MIT).
