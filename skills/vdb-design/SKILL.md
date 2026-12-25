@@ -44,6 +44,7 @@ Never use:
 - Em dashes in website copy.
 - Decorative captions or subtitles that add no meaningful information.
 - Filler text that simply explains what the user can already understand visually.
+- "Back to top" buttons in the footer.
 
 Every element should have a clear purpose.
 
