@@ -97,6 +97,8 @@ Do not use:
 
 Do not recreate these effects using spans, nested elements or CSS pseudo-elements.
 
+Never use em dashes in titles. Use a pipe (`|`) or hyphen (`-`) instead.
+
 Create heading hierarchy through font size, weight, line height, letter spacing, alignment and overall composition.
 
 ### 1.6 Typography and font selection
