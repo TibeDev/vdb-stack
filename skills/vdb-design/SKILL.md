@@ -45,6 +45,7 @@ Never use:
 - Decorative captions or subtitles that add no meaningful information.
 - Filler text that simply explains what the user can already understand visually.
 - "Back to top" buttons in the footer.
+- Full-page scroll progress bars. Progress indicators are allowed within small sections only.
 
 Every element should have a clear purpose.
 
@@ -298,6 +299,8 @@ Develop the website around the established visual direction.
 Make deliberate decisions about each section. Do not automatically reuse the same layout, component structure or visual treatment throughout the page.
 
 A separate self-audit is not required. Prioritize delivering a finished product quickly instead of delaying completion for a lengthy review pass. Apply the mandatory design rules while building.
+
+Photos from the internet are allowed as placeholders.
 
 ---
 
