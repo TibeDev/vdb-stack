@@ -7,23 +7,15 @@ description: Brainstorm and interview the user relentlessly about an idea, featu
 
 Interview the user relentlessly until you reach a shared understanding. Map the idea as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you have not heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you have not heard yet. Ask the whole frontier in one round via the question UI tool (OpenCode `question`; the equivalent multiple-choice prompt in other agents), then wait for the user's answers before the next round. If no question UI tool exists, fall back to a numbered list.
 
-Format a round like so:
+Round rules:
 
-```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
-```
-
-Word each question so "yes" accepts your recommended answer.
+- Keep every question simple and easy to understand: short, everyday words, one idea per question, no code names or project jargon unless the user already uses them, and concrete outcomes instead of implementation details.
+- Give one recommended option. Put it first and suffix its label with `(Recommended)`.
+- Offer 2-4 short, distinct answer options. Each option label is 1-5 words; put the explanation in its description.
+- Word each question and options so picking the recommended option is a complete answer. The user can always type their own answer.
+- Ask the whole round in one question UI call, with one question per frontier decision. Never ask a question whose answer depends on another question still open in this round.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 

@@ -11,7 +11,7 @@ This file, `AGENTS.md`, the `cavecrew` agents, the safety hook, and the default 
 - Safety hook: `~/.config/opencode/plugins/safety-guard/index.js`. It blocks recursive deletes of root, home, or the current directory, force pushes without `--force-with-lease`, hard resets, `git clean -f`, filesystem writes, and fork bombs.
 - Task sizes now change the workflow. Small tasks do not load `build-and-stop`, do not build, and do not run a UI check or reviewer.
 - `full-dev` asks a short question when the target or result is ambiguous. It does not over-ask.
-- `brainstorm` interviews in frontier rounds with recommended answers, looks up facts itself, confirms the settled summary, then hands it to `plan` in-session. `plan` skips clarification the summary answers.
+- `brainstorm` interviews in frontier rounds through the question UI (short, plain-language questions with recommended options), looks up facts itself, confirms the settled summary, then hands it to `plan` in-session. `plan` skips clarification the summary answers.
 - `smooth-brain` explains to a total beginner: zero assumed knowledge, plain words, defined terms, analogy, concrete example.
 - `roast` asks what to check, then routes to `cavecrew-reviewer`, `thermo-nuclear-code-quality-review`, `improve-codebase-architecture`, or `codebase-design`.
 - Medium and big tasks load `deslop` after implementing and before verification. It cleans the branch diff against the development branch. Small tasks skip it.
@@ -49,7 +49,7 @@ For multiple independent tasks, `plan` creates one plan, branch, worktree, and s
 
 ### Brainstorm an idea
 
-Say "brainstorm", "think through an idea", "interview me", or "grill me". The agent loads `brainstorm` and interviews you one frontier round at a time. Each round asks every currently unblocked question, numbered, with a recommended answer. The agent looks up facts in the repository or with a subagent instead of asking you.
+Say "brainstorm", "think through an idea", "interview me", or "grill me". The agent loads `brainstorm` and interviews you one frontier round at a time through the question UI. Each round asks every currently unblocked question in short, plain words, with a recommended option. The agent looks up facts in the repository or with a subagent instead of asking you.
 
 When the frontier is empty, the agent shows the settled summary. After you confirm it, the agent loads `plan` and passes the summary in-session as confirmed requirements. `plan` skips clarification the summary answers, still inspects the repository, and still asks its implementation questions. No separate brainstorm file is saved; `plan` owns `plans/<slug>.md`.
 
