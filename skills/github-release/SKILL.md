@@ -155,7 +155,7 @@ After the release type is known:
 4. Determine the next version using the project's documented versioning strategy.
 5. Check whether the proposed version or tag already exists locally or remotely.
 6. Review changes since the previous release. Inspect commits, merged pull requests, and relevant issue references where available. Use the previous release tag as the comparison point.
-7. Prepare user-facing release notes as clear bullet points, grouped into relevant categories. Include only changes supported by the repository history, pull requests, or project documentation. Use categories that fit the actual changes, such as:
+7. Prepare user-facing release notes as a simple bullet list grouped under clear Markdown section headings. Include every feature and change in the release, supported by the repository history, pull requests, or project documentation. Each section contains only bullet points: no paragraphs, intro text, summaries, or prose outside bullets. Use categories that fit the actual changes, such as:
    - **New features** — new capabilities or user-visible functionality.
    - **Improvements** — enhancements to existing behavior, performance, usability, or compatibility.
    - **Bug fixes** — defects corrected in this release.
@@ -163,9 +163,9 @@ After the release type is known:
    - **Deprecations and removals** — features, APIs, options, or behaviors deprecated or removed.
    - **Security** — security fixes or relevant hardening, without exposing vulnerability details that should remain private.
    - **Maintenance** — dependency updates, build/CI changes, internal refactoring, and other relevant maintenance.
-8. Keep the notes concise and useful to the people consuming the release. Prefer describing the user-visible impact over listing raw commit messages. Combine related changes, remove duplicates, and link to relevant pull requests or issues when their URLs are available.
+8. Keep each bullet concise and useful to the people consuming the release. Prefer describing the user-visible impact over listing raw commit messages. Combine related changes, remove duplicates, and link to relevant pull requests or issues when their URLs are available.
 9. Do not invent changes or infer user-facing benefits from commit titles alone. If a change's impact is unclear, inspect the diff or pull request; omit it or label it as internal maintenance if its purpose is established.
-10. Include an **Upgrade notes** or **Migration notes** section when breaking changes, deprecations, configuration changes, or required manual steps affect users. If there are none, omit the section.
+10. Include an **Upgrade notes** or **Migration notes** section with only bullet points when breaking changes, deprecations, configuration changes, or required manual steps affect users. If there are none, omit the section.
 11. Update version files and other references required by the release guide.
 
 Before proceeding, ensure:

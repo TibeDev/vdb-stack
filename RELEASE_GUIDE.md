@@ -38,7 +38,7 @@
    git tag -a vX.Y.Z -m "Release vX.Y.Z"
    git push origin vX.Y.Z
    ```
-8. Publish the GitHub release with categorized notes:
+8. Publish the GitHub release with categorized, bullet-only notes (clear section headings, no paragraphs):
    ```bash
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <notes-file> --target master
    ```
