@@ -3,10 +3,10 @@
 ## Project release configuration
 
 - Project: `vdb-stack`, a collection of agent skills and an OpenCode workflow. There is no package manifest, compiled artifact, or release script.
-- Versioning: semantic versioning (`vMAJOR.MINOR.PATCH`). The first release is `v1.0.0`.
+- Versioning: semantic versioning for stable releases (`vMAJOR.MINOR.PATCH`); dated pre-releases for nightly builds (`vMAJOR.MINOR.PATCH-nightly.YYYYMMDD`). The first release is `v1.0.0`.
 - Default release branch: `master`.
-- Tag format: `vMAJOR.MINOR.PATCH`.
-- Supported channels: stable only.
+- Tag format: `vMAJOR.MINOR.PATCH` for stable, `vMAJOR.MINOR.PATCH-nightly.YYYYMMDD` for nightly.
+- Supported channels: stable and nightly.
 - Publishing: manual GitHub releases created from `master` with the `gh` CLI. No GitHub Actions release workflow exists.
 
 ## Supported release types
@@ -17,6 +17,14 @@
 - Git tag: annotated tag `vMAJOR.MINOR.PATCH` on the release commit.
 - Target branch: `master`.
 - GitHub release: published, not marked as a pre-release.
+- Workflow: none; publication is manual with `gh release create`.
+
+### Nightly
+
+- Version convention: `vMAJOR.MINOR.PATCH-nightly.YYYYMMDD` using the release date.
+- Git tag: annotated tag `vMAJOR.MINOR.PATCH-nightly.YYYYMMDD` on the release commit.
+- Target branch: `master`.
+- GitHub release: published and marked as a pre-release with `--prerelease`.
 - Workflow: none; publication is manual with `gh release create`.
 
 ## Release procedure
@@ -42,6 +50,10 @@
    ```bash
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <notes-file> --target master
    ```
+   For a nightly release, use the nightly tag in `vX.Y.Z` and add `--prerelease`:
+   ```bash
+   gh release create vX.Y.Z-nightly.YYYYMMDD --title "vX.Y.Z-nightly.YYYYMMDD" --notes-file <notes-file> --target master --prerelease --latest=false
+   ```
 
 ## Verification
 
@@ -51,7 +63,7 @@ gh release view vX.Y.Z
 gh release list --limit 5
 ```
 
-Confirm the remote tag exists, the release is published and not a pre-release, and the release points at the expected `master` commit. There are no release artifacts to verify.
+Confirm the remote tag exists, the release is published with the correct pre-release status (stable: not a pre-release; nightly: pre-release), and the release points at the expected `master` commit. There are no release artifacts to verify.
 
 ## Assumptions
 
