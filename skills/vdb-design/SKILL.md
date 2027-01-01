@@ -15,6 +15,22 @@ The goal is not to make every website unconventional. The goal is to make delibe
 
 ---
 
+## Working method
+
+Work through the stages in order, one at a time. Do not load every rule at once and apply it simultaneously. Finish a stage, write down its decisions, then start the next. Revisit earlier decisions only when a later stage exposes a real conflict.
+
+1. **Understand:** Define the purpose, audience, key message, primary action and what makes the project distinctive. Record a one-line brief.
+2. **Direction:** Choose one coherent visual direction covering typography, color, composition, imagery and interaction style. Do not start building while these choices conflict.
+3. **Content and structure:** Decide the sections, reading order, hierarchy and real copy before styling. No filler copy or placeholder sections.
+4. **Foundations:** Set the semantic color tokens, type scale, spacing, radii and motion variables. Define tokens by role, not by color name.
+5. **Build section by section:** Start with the hero, then each section in reading order. Make deliberate composition choices per section. Apply optical centering, affordance, layout stability and origin-aware behavior as each element needs them, not as a final batch.
+6. **States and interactions:** Add hover, focus, active, loading, empty, error and menu/dialog behavior. Verify keyboard access and reduced-motion support.
+7. **Metadata and verify:** Add the page title, description and Open Graph image. Check responsive widths, zoom, contrast, focus order and layout shift. Fix issues in the stage where they belong.
+
+When reviewing an existing site, inspect it in the same order and report the gaps per stage. Do not suggest decoration before the earlier stages are sound.
+
+---
+
 ## 1. Strict design prohibitions
 
 The following rules are mandatory. Do not ignore or work around them.
@@ -342,7 +358,71 @@ Creative freedom is encouraged. Unnecessary complexity is not.
 
 ---
 
-## 6. Responsive design
+## 6. Interface craft
+
+### 6.1 Optical centering
+
+Mathematical centering is not always visual centering. Icons, glyphs and shapes carry uneven visual weight, so center them by eye at their final rendered size.
+
+- Triangles and play icons sit slightly right of geometric center. Nudge them 1 to 2px right.
+- Arrows and asymmetric glyphs often need a small horizontal or vertical correction.
+- Align icons with the optical center of adjacent text, not only its line box.
+- Re-check at the real display size. A correction that looks right at 64px can be off at 16px.
+
+### 6.2 Affordance
+
+An element should communicate what it does before it is clicked. Interactive and non-interactive elements must look different.
+
+- Buttons look like buttons. Links read as links in body copy; do not rely on color alone.
+- Primary, secondary and tertiary actions have visibly different weight.
+- Clickable cards and rows show pointer cursor, hover feedback and a clear focus state.
+- Non-interactive labels, stats or decoration must not look clickable.
+- Every interactive element has visible hover, focus-visible and pressed feedback. Disabled states look disabled.
+
+### 6.3 Layout stability
+
+Reserve space before content loads so nothing jumps after rendering.
+
+- Give images, video, iframes and embeds explicit dimensions or `aspect-ratio`. Always set `width` and `height` on images.
+- Match fallback font metrics to the loaded font, or use `size-adjust`, so font swaps do not reflow the page.
+- Reserve minimum height for dynamic text, counters, ads, banners and async content.
+- Animate with `transform` and `opacity`, never with layout properties such as width, height, top or margin.
+- Never insert content above the user's current scroll position after load.
+- Target near-zero cumulative layout shift on initial load and interaction.
+
+### 6.4 Semantic color tokens
+
+Define colors by the job they do, never by their hue. Components reference tokens, not raw palette values.
+
+- Primitives hold raw values such as `--gray-900` or `--brand-500`.
+- Semantic tokens alias primitives: `--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-primary`, `--color-primary-contrast`, plus status and state tokens.
+- Use role names consistently across components. Swapping themes changes token values, not component styles.
+- Keep the generated type tokens from section 1.6 alongside the color tokens in one token layer.
+
+### 6.5 Origin-aware menus
+
+A popover or menu grows from the control that opened it, not from nowhere.
+
+- Anchor the menu to its trigger and set `transform-origin` at the trigger's origin edge.
+- Animate scale and position from the trigger, for example `scale(0.96)` and a short offset to `scale(1)` at rest.
+- Flip placement when it would leave the viewport, while keeping the origin near the trigger.
+- Do not fade menus in at the center of the screen or at a fixed corner.
+- Menus support keyboard navigation, focus placement, Escape to close and click-outside dismissal.
+
+### 6.6 Link previews and Open Graph
+
+Every page needs link preview metadata so shared links show useful text and imagery.
+
+- Set a unique `<title>` and meta description.
+- Add `og:title`, `og:description`, `og:url`, `og:type` and an absolute HTTPS `og:image`.
+- Use a 1200x630 image with large, readable text and the brand identity. Check it at thumbnail size.
+- Add `twitter:card` set to `summary_large_image` with matching title, description and image.
+- Do not rely on transparency or tiny details in the preview image.
+- Preview the link with a debugger before shipping.
+
+---
+
+## 7. Responsive design
 
 Responsive design should adapt the composition to each screen size rather than simply shrinking the desktop layout.
 
@@ -354,7 +434,7 @@ Maintain the visual identity while making appropriate adjustments to ensure that
 
 ---
 
-## 7. Core principles
+## 8. Core principles
 
 Always prioritize:
 
